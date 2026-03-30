@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="s_hypersonic_stats" name="Hypersonic Global Stats">
+    <section class="s_hypersonic_stats o_cc">
+      <div class="container">
+        <div class="row align-items-center g-5">
+
+          <!-- LEFT CONTENT -->
+          <div class="col-lg-6">
+            <div class="zc-stats-content">
+              <!-- Badge -->
+              <div class="zc-badge">
+                <span class="zc-badge-icon">✦</span>
+                <span>Global Impact</span>
+              </div>
+
+              <!-- Title -->
+              <h2 class="zc-stats-title">
+                Discover why thousands of businesses trust
+                <span class="zc-highlight">ZenCore</span>
+                to scale globally.
+              </h2>
+
+              <!-- Description -->
+              <p class="zc-stats-description">
+                Empowering enterprises across 43 countries with cutting-edge Odoo solutions and unmatched expertise.
+              </p>
+
+              <!-- Stats Grid -->
+              <div class="zc-stats-grid">
+                <div class="zc-stat-item">
+                  <div class="zc-stat-value">6+</div>
+                  <div class="zc-stat-label">Certified Consultants</div>
+                  <div class="zc-stat-bar"></div>
+                </div>
+
+                <div class="zc-stat-item">
+                  <div class="zc-stat-value">15+</div>
+                  <div class="zc-stat-label">Years of Experience</div>
+                  <div class="zc-stat-bar"></div>
+                </div>
+
+                <div class="zc-stat-item">
+                  <div class="zc-stat-value">43+</div>
+                  <div class="zc-stat-label">Countries Served</div>
+                  <div class="zc-stat-bar"></div>
+                </div>
+
+                <div class="zc-stat-item">
+                  <div class="zc-stat-value">150+</div>
+                  <div class="zc-stat-label">Team Members</div>
+                  <div class="zc-stat-bar"></div>
+                </div>
+
+                <div class="zc-stat-item">
+                  <div class="zc-stat-value">500+</div>
+                  <div class="zc-stat-label">Projects Completed</div>
+                  <div class="zc-stat-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT VISUAL -->
+          <div class="col-lg-6">
+            <div class="zc-visual-wrapper">
+              <!-- Globe Container -->
+              <div class="zc-globe-container">
+                <!-- Decorative Circles -->
+                <div class="zc-circle zc-circle-1"></div>
+                <div class="zc-circle zc-circle-2"></div>
+                <div class="zc-circle zc-circle-3"></div>
+
+                <!-- Globe -->
+                <div class="zc-globe">
+                  <div class="zc-globe-inner">
+                    <!-- Continents representation -->
+                    <div class="zc-continent zc-continent-1"></div>
+                    <div class="zc-continent zc-continent-2"></div>
+                    <div class="zc-continent zc-continent-3"></div>
+                    <div class="zc-continent zc-continent-4"></div>
+                    <div class="zc-continent zc-continent-5"></div>
+                  </div>
+                </div>
+
+                <!-- Region Tags -->
+                <div class="zc-region-tag zc-region-europe">
+                  <div class="zc-region-dot"></div>
+                  <span>Europe</span>
+                </div>
+
+                <div class="zc-region-tag zc-region-asia">
+                  <div class="zc-region-dot"></div>
+                  <span>Asia</span>
+                </div>
+
+                <div class="zc-region-tag zc-region-oceania">
+                  <div class="zc-region-dot"></div>
+                  <span>Oceania</span>
+                </div>
+
+                <!-- Floating Dots -->
+                <div class="zc-float-dot zc-dot-1"></div>
+                <div class="zc-float-dot zc-dot-2"></div>
+                <div class="zc-float-dot zc-dot-3"></div>
+                <div class="zc-float-dot zc-dot-4"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Background Elements -->
+      <div class="zc-bg-gradient zc-bg-gradient-1"></div>
+      <div class="zc-bg-gradient zc-bg-gradient-2"></div>
+    </section>
+  </template>
+</odoo>

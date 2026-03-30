@@ -1,0 +1,183 @@
+/* =========================
+   HERO BASE
+========================= */
+.s_hypersonic_hero {
+    min-height: 95vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(1200px 600px at 50% -10%, #cfd9ff 0%, transparent 60%),
+        linear-gradient(180deg, #eef2ff 0%, #ffffff 75%);
+}
+
+/* Inner */
+.hc-hero-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 140px 16px 120px;
+}
+
+/* =========================
+   TOP PILL
+========================= */
+.hc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a4f6a;
+    margin-bottom: 32px;
+}
+
+.hc-dot {
+    width: 8px;
+    height: 8px;
+    background: #5b7cff;
+    border-radius: 50%;
+}
+
+/* =========================
+   TITLE
+========================= */
+.hc-title {
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #1e1f2b;
+    margin-bottom: 24px;
+}
+
+.hc-title span {
+    color: #5b7cff;
+}
+
+/* =========================
+   SUBTITLE
+========================= */
+.hc-subtitle {
+    max-width: 720px;
+    margin: 0 auto 44px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #5a5f7a;
+}
+
+/* =========================
+   CTA
+========================= */
+.hc-cta-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 90px;
+}
+
+.hc-cta-btn {
+    padding: 16px 34px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #5b7cff, #7c6cff);
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: 0 22px 45px rgba(91,124,255,.35);
+    transition: all .3s ease;
+}
+
+.hc-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 32px 60px rgba(91,124,255,.45);
+}
+
+/* =========================
+   TRUST VISUAL
+========================= */
+.hc-trust {
+    position: relative;
+    width: 360px;
+    height: 260px;
+    margin: 0 auto;
+}
+
+/* Main card */
+.hc-trust-main {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 180px;
+    height: 180px;
+    background: rgba(255,255,255,.8);
+    backdrop-filter: blur(14px);
+    border-radius: 28px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: floatMain 6s ease-in-out infinite;
+}
+
+.hc-trust-main img {
+    max-width: 90px;
+}
+
+.hc-trust-main span {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b4b6a;
+}
+
+/* Certified cards */
+.hc-trust-cert {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatSide 5s ease-in-out infinite;
+}
+
+.hc-trust-cert img {
+    max-width: 70px;
+}
+
+/* Positions */
+.hc-cert-18 {
+    top: 10px;
+    left: 0;
+    animation-delay: .8s;
+}
+
+.hc-cert-19 {
+    bottom: 10px;
+    right: 0;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes floatMain {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes floatSide {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+
+
+

@@ -1,0 +1,261 @@
+/* ==================================================
+   Hypersonic Partners – Clean Modern Design
+   ONE-BY-ONE SCROLL: Wait 2s → Slide 1s → Repeat
+   FIXED: Smooth hover without cropping + Enhanced logo visibility
+================================================== */
+
+.s_hypersonic_partners {
+    padding: 120px 0;
+    background: #f9fafb;
+    position: relative;
+    overflow: hidden;
+}
+
+/* -----------------------------
+   Header
+----------------------------- */
+.hc-partners-title {
+    font-size: clamp(36px, 4.5vw, 52px);
+    font-weight: 800;
+    color: #1a1d2e;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    position: relative;
+
+    span {
+        background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+}
+
+.hc-partners-subtitle {
+    margin-bottom: 8px;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+/* -----------------------------
+   Marquee Wrapper - FIXED OVERFLOW
+----------------------------- */
+.hc-partners-marquee-wrapper {
+    position: relative;
+    max-width: 100%;
+    margin: 80px auto 0;
+    overflow: hidden;
+    padding: 10px 0;
+
+    /* Fade edges - adjusted for light background */
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 200px;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    &::before {
+        left: 0;
+        background: linear-gradient(to right, rgba(249, 250, 251, 1) 0%, transparent 100%);
+    }
+
+    &::after {
+        right: 0;
+        background: linear-gradient(to left, rgba(249, 250, 251, 1) 0%, transparent 100%);
+    }
+}
+
+/* -----------------------------
+   Track & Row
+----------------------------- */
+.hc-partners-marquee {
+    overflow: hidden;
+}
+
+.hc-partners-track {
+    display: flex;
+    width: max-content;
+    gap: 24px;
+    animation: partnersStepScroll 12s linear infinite !important;
+
+    /* Pause on hover */
+    &:hover {
+        animation-play-state: paused !important;
+    }
+}
+
+.hc-partners-row,
+.hc-partners-row-clone {
+    display: flex;
+    gap: 24px;
+    flex-shrink: 0;
+}
+
+/* -----------------------------
+   Card - ENHANCED DESIGN
+----------------------------- */
+.hc-partner-col {
+    flex-shrink: 0;
+}
+
+.hc-partner-card {
+    width: 300px;
+    height: 140px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06),
+                0 1px 2px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    /* Subtle background gradient on hover prep */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.02) 0%, rgba(167, 139, 250, 0.02) 100%);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        z-index: 0;
+    }
+
+    img {
+        max-width: 100%;
+        max-height: 85px;  /* Slightly larger for better visibility */
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        filter: brightness(0.98) contrast(1.02);  /* Subtle enhancement */
+        opacity: 0.95;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Smooth Hover Effects - NO VERTICAL MOVEMENT */
+    &:hover {
+        background: #ffffff;
+        border-color: #d1d5db;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08),
+                    0 4px 8px rgba(0, 0, 0, 0.06),
+                    0 0 0 1px rgba(124, 58, 237, 0.05);  /* Subtle purple ring */
+        transform: scale(1.02);  /* Only scale - no upward movement */
+
+        &::before {
+            opacity: 1;  /* Show subtle gradient background */
+        }
+
+        img {
+            filter: brightness(1) contrast(1.05);  /* Full brightness + slight contrast */
+            opacity: 1;
+            transform: scale(1.08);  /* Larger scale for more emphasis */
+        }
+    }
+}
+
+/* -----------------------------
+   Animations
+----------------------------- */
+
+/* STEP SCROLL ANIMATION FOR 4 CARDS:
+   Card width + gap = 300px + 24px = 324px
+   4 cards = 1296px total movement
+*/
+@keyframes partnersStepScroll {
+    0% { transform: translateX(0); }
+    16.66% { transform: translateX(0); }
+    25% { transform: translateX(-324px); }
+    
+    25% { transform: translateX(-324px); }
+    41.66% { transform: translateX(-324px); }
+    50% { transform: translateX(-648px); }
+    
+    50% { transform: translateX(-648px); }
+    66.66% { transform: translateX(-648px); }
+    75% { transform: translateX(-972px); }
+    
+    75% { transform: translateX(-972px); }
+    91.66% { transform: translateX(-972px); }
+    100% { transform: translateX(-1296px); }
+}
+
+/* -----------------------------
+   Editor Mode Safety
+----------------------------- */
+.o_editable .hc-partners-track {
+    animation: none !important;
+}
+
+.o_editable .hc-partner-col {
+    position: relative;
+}
+
+/* -----------------------------
+   Responsive
+----------------------------- */
+@media (max-width: 768px) {
+    .s_hypersonic_partners {
+        padding: 80px 0;
+    }
+
+    .hc-partners-marquee-wrapper {
+        padding: 10px 0;
+    }
+    
+    .hc-partner-card {
+        width: 260px;
+        height: 130px;
+        padding: 28px;
+
+        img {
+            max-height: 75px;
+        }
+
+        &:hover {
+            transform: scale(1.02);
+        }
+    }
+    
+    .hc-partners-track {
+        gap: 20px;
+    }
+    
+    .hc-partners-row,
+    .hc-partners-row-clone {
+        gap: 20px;
+    }
+    
+    /* Mobile: 260px + 20px = 280px per card */
+    @keyframes partnersStepScroll {
+        0% { transform: translateX(0); }
+        16.66% { transform: translateX(0); }
+        25% { transform: translateX(-280px); }
+        
+        25% { transform: translateX(-280px); }
+        41.66% { transform: translateX(-280px); }
+        50% { transform: translateX(-560px); }
+        
+        50% { transform: translateX(-560px); }
+        66.66% { transform: translateX(-560px); }
+        75% { transform: translateX(-840px); }
+        
+        75% { transform: translateX(-840px); }
+        91.66% { transform: translateX(-840px); }
+        100% { transform: translateX(-1120px); }
+    }
+}

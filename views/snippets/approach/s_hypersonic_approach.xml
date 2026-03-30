@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_hypersonic_approach"
+              name="Hypersonic Approach">
+
+        <section class="s_hypersonic_approach o_cc"
+                 data-snippet="s_hypersonic_approach"
+                 data-name="Hypersonic Approach">
+
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <!-- ===================== -->
+                    <!-- LEFT IMAGE SECTION -->
+                    <!-- ===================== -->
+
+                    <div class="col-lg-6">
+                        <div class="ha-image-wrapper o_editable">
+
+                            <!-- Dynamic Editable Image -->
+                            <img class="img img-fluid rounded ha-main-image"
+                                 src="/website_zencore/static/src/images/approach.jpg"
+                                 alt="Approach Image"/>
+
+                            <!-- Floating Analytics Card -->
+                            <div class="ha-floating-card">
+
+                                <div class="ha-card-header o_editable">
+                                    <span>Sales this month</span>
+                                    <strong>+30%</strong>
+                                </div>
+
+                                <div class="ha-chart-bars">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ===================== -->
+                    <!-- RIGHT CONTENT SECTION -->
+                    <!-- ===================== -->
+
+                    <div class="col-lg-6">
+                        <div class="ha-content o_editable">
+
+                            <!-- Label -->
+                            <div class="ha-label">
+                                Our approach
+                            </div>
+
+                            <!-- Title -->
+                            <h2 class="ha-title">
+                                Innovative approach <br/>
+                                to consulting
+                            </h2>
+
+                            <!-- Description -->
+                            <p class="ha-description">
+                                By combining our industry knowledge with cutting-edge tools
+                                and methodologies, we develop actionable strategies
+                                that drive measurable results.
+                            </p>
+
+                            <!-- Dynamic Bullet List -->
+                            <ul class="ha-list">
+
+                                <li class="o_snippet_item">
+                                    <i class="fa fa-check"></i>
+                                    <span>We believe in fostering long-term partnerships</span>
+                                </li>
+
+                                <li class="o_snippet_item">
+                                    <i class="fa fa-check"></i>
+                                    <span>We develop actionable plans to achieve your goals</span>
+                                </li>
+
+                            </ul>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </template>
+</odoo>

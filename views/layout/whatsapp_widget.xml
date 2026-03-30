@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- WhatsApp Widget Template - COMPACT MODERN DESIGN -->
+    <template id="zencore_whatsapp_widget" name="ZenCore WhatsApp Widget">
+        <t t-set="whatsapp_enabled" t-value="request.env['ir.config_parameter'].sudo().get_param('website_zencore.whatsapp_enable', 'False')"/>
+        <t t-set="whatsapp_number" t-value="request.env['ir.config_parameter'].sudo().get_param('website_zencore.whatsapp_number', '')"/>
+        <t t-set="whatsapp_name" t-value="request.env['ir.config_parameter'].sudo().get_param('website_zencore.whatsapp_name', 'Support')"/>
+        <t t-set="whatsapp_status" t-value="request.env['ir.config_parameter'].sudo().get_param('website_zencore.whatsapp_status', 'Online')"/>
+        
+        <!-- Compact Modern Widget -->
+        <t t-if="whatsapp_enabled == 'True' and whatsapp_number">
+            
+            
+            <a t-attf-href="https://wa.me/{{whatsapp_number}}" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="zencore-whatsapp-widget"
+               t-att-title="'Chat with us on WhatsApp'">
+                
+                <!-- Floating bubble (always visible) -->
+                <div class="zc-wa-bubble">
+                    <div class="zc-wa-icon"></div>
+                </div>
+                
+                <!-- Expanded card (shows on hover on desktop) -->
+                <div class="zc-wa-card">
+                    <div class="zc-wa-card-avatar"></div>
+                    <div class="zc-wa-info">
+                        <div class="zc-wa-name" t-esc="whatsapp_name"/>
+                        <div class="zc-wa-status" t-esc="whatsapp_status"/>
+                    </div>
+                </div>
+            </a>
+        </t>
+    </template>
+
+    <!-- Inject Widget into Website Layout -->
+    <template id="zencore_whatsapp_widget_inject"
+              name="Inject WhatsApp Widget"
+              inherit_id="website.layout"
+              priority="99">
+        <xpath expr="//body" position="inside">
+            <t t-call="website_zencore.zencore_whatsapp_widget"/>
+        </xpath>
+    </template>
+</odoo>

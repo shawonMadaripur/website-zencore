@@ -1,0 +1,175 @@
+:root {
+    --zc-blue: #0D508B;
+    --zc-green: #71BF44;
+    --zc-gray: #6f7f8e;
+}
+
+/* =============================
+   SECTION
+============================= */
+
+.s_hypersonic_approach {
+    padding: 180px 0;
+    background: #f7f9f8;
+}
+
+/* =============================
+   IMAGE SIDE
+============================= */
+
+.ha-image-wrapper {
+    position: relative;
+}
+
+.ha-main-image {
+    border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+    width: 100%;
+}
+
+/* Floating Card - Bigger */
+.ha-floating-card {
+    position: absolute;
+    bottom: -45px;
+    left: 60px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px 30px;
+    width: 320px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.ha-card-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.ha-card-header strong {
+    color: var(--zc-blue);
+    font-size: 18px;
+}
+
+/* Bigger Bars */
+.ha-chart-bars {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+}
+
+.ha-chart-bars span {
+    width: 20px;
+    background: linear-gradient(180deg, var(--zc-blue), var(--zc-green));
+    border-radius: 6px;
+}
+
+.ha-chart-bars span:nth-child(1){ height:40px;}
+.ha-chart-bars span:nth-child(2){ height:55px;}
+.ha-chart-bars span:nth-child(3){ height:50px;}
+.ha-chart-bars span:nth-child(4){ height:60px;}
+.ha-chart-bars span:nth-child(5){ height:48px;}
+.ha-chart-bars span:nth-child(6){ height:70px;}
+.ha-chart-bars span:nth-child(7){ height:65px;}
+
+/* =============================
+   CONTENT SIDE
+============================= */
+
+.ha-content {
+    padding-left: 40px;
+}
+
+.ha-label {
+    font-size: 16px;
+    color: var(--zc-blue);
+    position: relative;
+    padding-left: 50px;
+    margin-bottom: 25px;
+}
+
+.ha-label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 40px;
+    height: 2px;
+    background: var(--zc-blue);
+}
+
+/* Bigger Title */
+.ha-title {
+    font-size: clamp(48px, 4vw, 60px);
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 28px;
+    line-height: 1.2;
+}
+
+/* Bigger Description */
+.ha-description {
+    font-size: 18px;
+    color: var(--zc-gray);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* Bigger Checklist */
+.ha-list {
+    list-style: none;
+    padding: 0;
+}
+
+.ha-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.ha-list li i {
+    background: var(--zc-blue);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+
+@media (max-width: 991px) {
+
+    .s_hypersonic_approach {
+        padding: 120px 0;
+    }
+
+    .ha-content {
+        padding-left: 0;
+        margin-top: 60px;
+    }
+
+    .ha-floating-card {
+        position: relative;
+        left: 0;
+        bottom: 0;
+        margin-top: 30px;
+    }
+
+    .ha-title {
+        font-size: 42px;
+    }
+}

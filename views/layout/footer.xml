@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ════════════════════════════════════════════════════
+         ZenCore Footer Assets — load JS via asset bundle
+         Add to your __manifest__.py under 'assets':
+           'web.assets_frontend': [
+               'website_zencore/static/src/js/zencore_footer.js',
+           ],
+    ════════════════════════════════════════════════════ -->
+
+    <template id="zencore_footer"
+        inherit_id="website.layout"
+        priority="90">
+
+        <xpath expr="//footer" position="replace">
+        <footer>
+
+            <!-- ══════ STATS BAR ══════ -->
+            <section class="zc-stats" aria-label="Key metrics">
+                <div class="zc-stats-inner">
+
+                    <div class="zc-stat">
+                        <div class="zc-stat-text">
+                            <p class="zc-stat-label">ERP Projects</p>
+                            <p class="zc-stat-sub">Successfully delivered worldwide</p>
+                        </div>
+                        <div class="zc-stat-num">
+                            <span class="zc-count" data-target="120">0</span>
+                            <span class="zc-sup">+</span>
+                        </div>
+                    </div>
+
+                    <div class="zc-stat">
+                        <div class="zc-stat-text">
+                            <p class="zc-stat-label">Team Members</p>
+                            <p class="zc-stat-sub">Expert consultants &amp; developers</p>
+                        </div>
+                        <div class="zc-stat-num">
+                            <span class="zc-count" data-target="4000">0</span>
+                            <span class="zc-sup">+</span>
+                        </div>
+                    </div>
+
+                    <div class="zc-stat">
+                        <div class="zc-stat-text">
+                            <p class="zc-stat-label">Happy Customers</p>
+                            <p class="zc-stat-sub">Across Asia and beyond</p>
+                        </div>
+                        <div class="zc-stat-num">
+                            <span class="zc-count" data-target="500">0</span>
+                            <span class="zc-sup">+</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ══════ FOOTER MAIN ══════ -->
+            <div class="zc-footer">
+                <div class="zc-glow-bl"  aria-hidden="true"/>
+                <div class="zc-glow-tr"  aria-hidden="true"/>
+                <div class="zc-glow-mid" aria-hidden="true"/>
+                <div class="zc-topline"  aria-hidden="true"/>
+
+                <div class="zc-cols">
+
+                    <!-- COL 1 — About -->
+                    <div class="zc-col">
+                        <h4>About Us</h4>
+                        <p class="zc-about-text">
+                            Empowering businesses through technology and innovation.
+                            Your trusted ERP implementation partner across Asia and beyond,
+                            delivering end-to-end digital transformation solutions that drive growth.
+                        </p>
+                        <a href="/" class="zc-logo-box" aria-label="ZenCore homepage">
+                            <div class="zc-logo-glow" aria-hidden="true"/>
+                            <img src="/website_zencore/static/src/images/zencore_logo.png"
+                                 class="zc-logo-img" alt="ZenCore" width="120" height="36"/>
+                        </a>
+                    </div>
+
+                    <!-- COL 2 — Useful Links -->
+                    <div class="zc-col">
+                        <h4>Useful Links</h4>
+                        <nav class="zc-link-list" aria-label="Useful links">
+                            <a href="/about"     class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>About Us</a>
+                            <a href="/services"  class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>Our Services</a>
+                            <a href="/portfolio" class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>Portfolio</a>
+                            <a href="#"          class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>Case Studies</a>
+                            <a href="/jobs"      class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>Careers</a>
+                            <a href="/blog"      class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>Blog &amp; News</a>
+                        </nav>
+                    </div>
+
+                    <!-- COL 3 — Our Services -->
+                    <div class="zc-col">
+                        <h4>Our Services</h4>
+                        <nav class="zc-link-list" aria-label="Our services">
+                            <a href="#" class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>ERP Implementation</a>
+                            <a href="#" class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>Business Automation</a>
+                            <a href="#" class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>Data Analytics</a>
+                            <a href="#" class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>System Integration</a>
+                            <a href="#" class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>Cloud Migration</a>
+                            <a href="#" class="zc-link-item"><span class="zc-arr" aria-hidden="true"><i class="fa fa-arrow-right"/></span>Odoo Customization</a>
+                        </nav>
+                    </div>
+
+                    <!-- COL 4 — Information -->
+                    <div class="zc-col">
+                        <h4>Information</h4>
+                        <address class="zc-info-list">
+
+                            <div class="zc-info-item">
+                                <div class="zc-info-icon" aria-hidden="true"><i class="fa fa-envelope"/></div>
+                                <div class="zc-info-text">
+                                    <span class="zc-info-label">Email Us</span>
+                                    <a href="mailto:hello@zencore.com" class="zc-info-val">hello@zencore.com</a>
+                                </div>
+                            </div>
+
+                            <div class="zc-info-item">
+                                <div class="zc-info-icon" aria-hidden="true"><i class="fa fa-phone"/></div>
+                                <div class="zc-info-text">
+                                    <span class="zc-info-label">Call Us</span>
+                                    <a href="tel:+880123456789" class="zc-info-val">(+880) 123 456 789</a>
+                                </div>
+                            </div>
+
+                            <div class="zc-info-addr-block">
+                                Bashundhara R/A, Dhaka 1229,<br/>Bangladesh.
+                            </div>
+
+                            <div class="zc-app-badges">
+                                <a href="#" class="zc-badge-btn" aria-label="Get on Google Play">
+                                    <i class="fa fa-android" aria-hidden="true"/>
+                                    <div class="zc-badge-text">
+                                        <small>Get it on</small>
+                                        <span>Google Play</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="zc-badge-btn" aria-label="Download on App Store">
+                                    <i class="fa fa-apple" aria-hidden="true"/>
+                                    <div class="zc-badge-text">
+                                        <small>Download on</small>
+                                        <span>App Store</span>
+                                    </div>
+                                </a>
+                            </div>
+
+                        </address>
+                    </div>
+
+                    <!-- COL 5 — Free Consultation -->
+                    <div class="zc-col">
+                        <h4>Free Consultation</h4>
+                        <p class="zc-consult-sub">
+                            Book a free session with our ERP experts.
+                            Get a tailored roadmap for your digital transformation — no commitment required.
+                        </p>
+
+                        <!-- Premium CTA Button -->
+                        <a href="/meeting" class="zc-meet-btn" aria-label="Schedule a free consultation meeting">
+                            <span class="zc-meet-label">
+                                <small>Schedule a call</small>
+                                <strong>Set a Meeting</strong>
+                            </span>
+                            <span class="zc-meet-arrow" aria-hidden="true">
+                                <i class="fa fa-long-arrow-right"/>
+                            </span>
+                        </a>
+
+                        <!-- Availability slots -->
+                        <div class="zc-slot-row" aria-label="Availability">
+                            <span class="zc-slot">Sat – Thu</span>
+                            <span class="zc-slot">9 AM – 6 PM</span>
+                            <span class="zc-slot">GMT+6</span>
+                        </div>
+
+                        <nav class="zc-policy-links" aria-label="Policy links">
+                            <a href="#"        class="zc-policy-link">Help Center</a>
+                            <a href="/privacy" class="zc-policy-link">Privacy Policy</a>
+                            <a href="/jobs"    class="zc-policy-link">Careers</a>
+                        </nav>
+
+                        <div class="zc-socials" aria-label="Social media">
+                            <a href="#" class="zc-soc" title="Facebook"  aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"/></a>
+                            <a href="#" class="zc-soc" title="Twitter"   aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"/></a>
+                            <a href="#" class="zc-soc" title="LinkedIn"  aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"/></a>
+                            <a href="#" class="zc-soc" title="Instagram" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"/></a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Copyright -->
+                <div class="zc-copy-bar">
+                    <div class="zc-copy-inner">
+                        <p class="zc-copy-text">
+                            ©&#160;<t t-esc="datetime.datetime.now().year"/>&#160;<a href="/">ZenCore</a>. All rights reserved.
+                        </p>
+                        <div class="zc-copy-right">
+                            <span class="zc-pulse" aria-hidden="true"/>
+                            All systems operational
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </footer>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <template id="s_hypersonic_value_carousel"
+            name="Hypersonic Value Carousel">
+
+    <section class="s_hypersonic_value_carousel">
+      <div class="container">
+
+        <div class="zc-carousel">
+
+          <!-- TRACK -->
+          <div class="zc-carousel-track">
+
+            <!-- CARD ITEM -->
+            <div class="zc-card o_snippet_drop_zone">
+              <h4 contenteditable="true">
+                Business Automation
+              </h4>
+              <p contenteditable="true">
+                Optimizing workflows through integrated ERP automation.
+              </p>
+            </div>
+
+            <div class="zc-card o_snippet_drop_zone">
+              <h4 contenteditable="true">
+                Flexible ERP Model
+              </h4>
+              <p contenteditable="true">
+                Modular design aligned with your business size and budget.
+              </p>
+            </div>
+
+            <div class="zc-card o_snippet_drop_zone">
+              <h4 contenteditable="true">
+                Seamless Communication
+              </h4>
+              <p contenteditable="true">
+                Clear collaboration from requirement analysis to deployment.
+              </p>
+            </div>
+
+            <!-- DUPLICATES FOR LOOP (editor-safe) -->
+            <div class="zc-card o_snippet_drop_zone">
+              <h4 contenteditable="true">24/7 Technical Support</h4>
+              <p contenteditable="true">Reliable support to ensure uninterrupted operations.</p>
+            </div>
+
+            <div class="zc-card o_snippet_drop_zone">
+              <h4 contenteditable="true">User-Friendly Interface</h4>
+              <p contenteditable="true">Simple, intuitive ERP experience for all users.</p>
+            </div>
+
+          </div>
+
+          <!-- PROGRESS -->
+          <div class="zc-carousel-progress">
+            <span></span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </template>
+
+</odoo>

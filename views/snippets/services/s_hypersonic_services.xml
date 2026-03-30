@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="s_hypersonic_services" name="Hypersonic Services">
+
+        <section class="s_hypersonic_services o_cc o_colored_level"
+                 data-snippet="s_hypersonic_services"
+                 data-name="Hypersonic Services">
+
+            <div class="container">
+
+                <!-- HEADER -->
+                <div class="zc-services-header">
+                </div>
+
+                <!-- CAROUSEL WRAPPER -->
+                <div class="zc-services-carousel-wrapper">
+
+                    <!-- LEFT ARROW -->
+                    <button type="button" class="zc-nav-btn zc-prev zc-nav-left" aria-label="Previous">
+                        <i class="fa fa-chevron-left"/>
+                    </button>
+
+                    <!-- CAROUSEL CONTAINER -->
+                    <div class="zc-services-carousel">
+
+                        <!-- TRACK - Contains all cards -->
+                        <div class="zc-services-track">
+
+                            <!-- ================= CARD 1 ================= -->
+                            <div class="zc-service-item" data-snippet="s_hypersonic_service_card" data-name="Service Card">
+                                <div class="zc-service-card zc-card-purple o_editable">
+                                    <svg class="zc-card-wave" viewBox="0 0 500 500" preserveAspectRatio="xMinYMin slice">
+                                        <path d="M0,100 C150,200 350,0 500,100 L500,0 L0,0 Z" opacity="0.2"/>
+                                        <path d="M0,150 C200,250 300,50 500,150 L500,0 L0,0 Z" opacity="0.15"/>
+                                    </svg>
+                                    <div class="zc-card-content">
+                                        <div class="zc-card-icon-wrapper">
+                                            <div class="zc-card-icon">
+                                                <span class="zc-icon-text">odoo</span>
+                                            </div>
+                                        </div>
+                                        <div class="zc-card-body">
+                                            <h3 class="zc-card-title o_default_snippet_text">ERP Solutions with Odoo</h3>
+                                            <p class="zc-card-description o_default_snippet_text">
+                                                Implement and customize Odoo ERP to streamline operations and unify core business processes.
+                                            </p>
+                                        </div>
+                                        <a href="#" class="zc-card-cta"><i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= CARD 2 ================= -->
+                            <div class="zc-service-item" data-snippet="s_hypersonic_service_card" data-name="Service Card">
+                                <div class="zc-service-card zc-card-blue o_editable">
+                                    <svg class="zc-card-wave" viewBox="0 0 500 500" preserveAspectRatio="xMinYMin slice">
+                                        <path d="M0,100 C150,200 350,0 500,100 L500,0 L0,0 Z" opacity="0.2"/>
+                                        <path d="M0,150 C200,250 300,50 500,150 L500,0 L0,0 Z" opacity="0.15"/>
+                                    </svg>
+                                    <div class="zc-card-content">
+                                        <div class="zc-card-icon-wrapper">
+                                            <div class="zc-card-icon">
+                                                <span class="zc-icon-emoji">⚙️</span>
+                                            </div>
+                                        </div>
+                                        <div class="zc-card-body">
+                                            <h3 class="zc-card-title o_default_snippet_text">ERP Customization &amp; Migration</h3>
+                                            <p class="zc-card-description o_default_snippet_text">
+                                                Upgrade, migrate, and integrate existing ERP systems with tailored customization.
+                                            </p>
+                                        </div>
+                                        <a href="#" class="zc-card-cta"><i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= CARD 3 ================= -->
+                            <div class="zc-service-item" data-snippet="s_hypersonic_service_card" data-name="Service Card">
+                                <div class="zc-service-card zc-card-orange o_editable">
+                                    <svg class="zc-card-wave" viewBox="0 0 500 500" preserveAspectRatio="xMinYMin slice">
+                                        <path d="M0,100 C150,200 350,0 500,100 L500,0 L0,0 Z" opacity="0.2"/>
+                                        <path d="M0,150 C200,250 300,50 500,150 L500,0 L0,0 Z" opacity="0.15"/>
+                                    </svg>
+                                    <div class="zc-card-content">
+                                        <div class="zc-card-icon-wrapper">
+                                            <div class="zc-card-icon">
+                                                <span class="zc-icon-emoji">🎨</span>
+                                            </div>
+                                        </div>
+                                        <div class="zc-card-body">
+                                            <h3 class="zc-card-title o_default_snippet_text">Theme &amp; Plugin Development</h3>
+                                            <p class="zc-card-description o_default_snippet_text">
+                                                Custom themes and plugins built to enhance performance and scalability.
+                                            </p>
+                                        </div>
+                                        <a href="#" class="zc-card-cta"><i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= CARD 4 ================= -->
+                            <div class="zc-service-item" data-snippet="s_hypersonic_service_card" data-name="Service Card">
+                                <div class="zc-service-card zc-card-green o_editable">
+                                    <svg class="zc-card-wave" viewBox="0 0 500 500" preserveAspectRatio="xMinYMin slice">
+                                        <path d="M0,100 C150,200 350,0 500,100 L500,0 L0,0 Z" opacity="0.2"/>
+                                        <path d="M0,150 C200,250 300,50 500,150 L500,0 L0,0 Z" opacity="0.15"/>
+                                    </svg>
+                                    <div class="zc-card-content">
+                                        <div class="zc-card-icon-wrapper">
+                                            <div class="zc-card-icon">
+                                                <span class="zc-icon-emoji">💰</span>
+                                            </div>
+                                        </div>
+                                        <div class="zc-card-body">
+                                            <h3 class="zc-card-title o_default_snippet_text">Accounting &amp; Financial Services</h3>
+                                            <p class="zc-card-description o_default_snippet_text">
+                                                Accurate accounting solutions ensuring compliance and efficient business management.
+                                            </p>
+                                        </div>
+                                        <a href="#" class="zc-card-cta"><i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= CARD 5 ================= -->
+                            <div class="zc-service-item" data-snippet="s_hypersonic_service_card" data-name="Service Card">
+                                <div class="zc-service-card zc-card-navy o_editable">
+                                    <svg class="zc-card-wave" viewBox="0 0 500 500" preserveAspectRatio="xMinYMin slice">
+                                        <path d="M0,100 C150,200 350,0 500,100 L500,0 L0,0 Z" opacity="0.2"/>
+                                        <path d="M0,150 C200,250 300,50 500,150 L500,0 L0,0 Z" opacity="0.15"/>
+                                    </svg>
+                                    <div class="zc-card-content">
+                                        <div class="zc-card-icon-wrapper">
+                                            <div class="zc-card-icon">
+                                                <span class="zc-icon-emoji">📊</span>
+                                            </div>
+                                        </div>
+                                        <div class="zc-card-body">
+                                            <h3 class="zc-card-title o_default_snippet_text">Data Analytics &amp; Insights</h3>
+                                            <p class="zc-card-description o_default_snippet_text">
+                                                Transform business data into actionable insights.
+                                            </p>
+                                        </div>
+                                        <a href="#" class="zc-card-cta"><i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= CARD 6 ================= -->
+                            <div class="zc-service-item" data-snippet="s_hypersonic_service_card" data-name="Service Card">
+                                <div class="zc-service-card zc-card-teal o_editable">
+                                    <svg class="zc-card-wave" viewBox="0 0 500 500" preserveAspectRatio="xMinYMin slice">
+                                        <path d="M0,100 C150,200 350,0 500,100 L500,0 L0,0 Z" opacity="0.2"/>
+                                        <path d="M0,150 C200,250 300,50 500,150 L500,0 L0,0 Z" opacity="0.15"/>
+                                    </svg>
+                                    <div class="zc-card-content">
+                                        <div class="zc-card-icon-wrapper">
+                                            <div class="zc-card-icon">
+                                                <span class="zc-icon-emoji">🔄</span>
+                                            </div>
+                                        </div>
+                                        <div class="zc-card-body">
+                                            <h3 class="zc-card-title o_default_snippet_text">Workflow &amp; Process Automation</h3>
+                                            <p class="zc-card-description o_default_snippet_text">
+                                                Automate workflows to reduce manual effort and improve productivity.
+                                            </p>
+                                        </div>
+                                        <a href="#" class="zc-card-cta"><i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= CARD 7 ================= -->
+                            <div class="zc-service-item" data-snippet="s_hypersonic_service_card" data-name="Service Card">
+                                <div class="zc-service-card zc-card-indigo o_editable">
+                                    <svg class="zc-card-wave" viewBox="0 0 500 500" preserveAspectRatio="xMinYMin slice">
+                                        <path d="M0,100 C150,200 350,0 500,100 L500,0 L0,0 Z" opacity="0.2"/>
+                                        <path d="M0,150 C200,250 300,50 500,150 L500,0 L0,0 Z" opacity="0.15"/>
+                                    </svg>
+                                    <div class="zc-card-content">
+                                        <div class="zc-card-icon-wrapper">
+                                            <div class="zc-card-icon">
+                                                <span class="zc-icon-emoji">🤖</span>
+                                            </div>
+                                        </div>
+                                        <div class="zc-card-body">
+                                            <h3 class="zc-card-title o_default_snippet_text">AI-Enabled Business Solutions</h3>
+                                            <p class="zc-card-description o_default_snippet_text">
+                                                Deploy AI-powered solutions to optimize operations and enable smarter decisions.
+                                            </p>
+                                        </div>
+                                        <a href="#" class="zc-card-cta"><i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- RIGHT ARROW -->
+                    <button type="button" class="zc-nav-btn zc-next zc-nav-right" aria-label="Next">
+                        <i class="fa fa-chevron-right"/>
+                    </button>
+
+                    <!-- PAGINATION DOTS -->
+                    <div class="zc-services-pagination"></div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </template>
+
+</odoo>

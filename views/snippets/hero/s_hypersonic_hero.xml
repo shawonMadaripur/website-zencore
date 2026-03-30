@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_hypersonic_hero" name="Hypersonic Hero">
+        <section class="s_hypersonic_hero"
+                 data-snippet="s_hypersonic_hero"
+                 data-name="Hypersonic Hero">
+
+            <div class="container">
+                <div class="hc-hero-inner">
+
+                    <!-- Top Badge -->
+                    <div class="hc-pill">
+                        <span class="hc-dot"></span>
+                        NEW GEN AI AUTOMATION PARTNER
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="hc-title">
+                        Lead your business with<br/>
+                        <span>AI-Automation</span>
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="hc-subtitle">
+                        We help businesses harness the power of AI to work smarter,
+                        scale faster, and innovate boldly using intelligent automation.
+                    </p>
+
+                    <!-- CTA -->
+                    <div class="hc-cta-wrapper">
+                        <a href="/contactus" class="hc-cta-btn">
+                            Book A Free Call Now
+                        </a>
+                    </div>
+
+                    <!-- Trust Visual -->
+                    <div class="hc-trust">
+                        <div class="hc-trust-main">
+                            <img src="/website_zencore/static/src/images/odoo_silver_partner.png"
+                                 alt="Odoo Silver Partner"/>
+                            <span>Official Silver Partner</span>
+                        </div>
+
+                        <div class="hc-trust-cert hc-cert-18">
+                            <img src="/website_zencore/static/src/images/odoo_18_certified.png"
+                                 alt="Odoo 18 Certified"/>
+                        </div>
+
+                        <div class="hc-trust-cert hc-cert-19">
+                            <img src="/website_zencore/static/src/images/odoo_19_certified.png"
+                                 alt="Odoo 19 Certified"/>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </template>
+</odoo>

@@ -1,0 +1,473 @@
+/* ==================================================
+   Hypersonic Services – Modern Premium Design v2
+   - Wave patterns on cards
+   - 3 cards per view
+   - Smooth one-by-one scrolling
+   - No cut-off edges
+   - Pagination dots
+   - Premium side arrow positioning
+   - Individual cards are copy/deletable
+================================================== */
+
+.s_hypersonic_services {
+    padding: 100px 0;
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+/* ================= HEADER ================= */
+
+.zc-services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+    max-width: 100%;
+}
+
+.zc-section-title {
+    font-size: 42px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+/* ================= NAVIGATION BUTTONS ================= */
+
+.zc-nav-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #1e293b;
+    font-size: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10), 0 1px 4px rgba(0,0,0,0.06);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* Gradient fill on hover */
+.zc-nav-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.zc-nav-btn i {
+    position: relative;
+    z-index: 1;
+    transition: all 0.35s ease;
+}
+
+.zc-nav-btn:hover:not(:disabled)::before {
+    opacity: 1;
+}
+
+.zc-nav-btn:hover:not(:disabled) i {
+    color: #fff;
+}
+
+.zc-nav-btn:hover:not(:disabled) {
+    box-shadow: 0 6px 28px rgba(37, 99, 235, 0.35), 0 2px 8px rgba(37,99,235,0.15);
+    transform: translateY(-50%) scale(1.10);
+}
+
+.zc-nav-btn:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.zc-nav-btn:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+    background: #f1f5f9;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.zc-nav-btn:disabled:hover {
+    transform: translateY(-50%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Left arrow: sits flush to left edge of wrapper */
+.zc-nav-left {
+    left: -27px;
+}
+
+/* Right arrow: sits flush to right edge of wrapper */
+.zc-nav-right {
+    right: -27px;
+}
+
+/* ================= CAROUSEL WRAPPER ================= */
+
+.zc-services-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    /* Give room for the protruding arrows */
+    padding: 0 40px;
+}
+
+.zc-services-carousel {
+    overflow: hidden;
+    position: relative;
+}
+
+.zc-services-track {
+    display: flex;
+    gap: 30px;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+/* ================= SERVICE ITEM ================= */
+
+.zc-service-item {
+    flex: 0 0 calc(33.333% - 20px);
+    min-width: calc(33.333% - 20px);
+    max-width: calc(33.333% - 20px);
+}
+
+/* ================= SERVICE CARD ================= */
+
+.zc-service-card {
+    position: relative;
+    height: 380px;
+    border-radius: 24px;
+    padding: 40px;
+    overflow: hidden;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.zc-service-card:hover {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3),
+                0 20px 60px rgba(0, 0, 0, 0.15);
+    transform: scale(1.02);
+}
+
+.zc-service-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.15) 0%, 
+        rgba(255, 255, 255, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.zc-service-card:hover::after {
+    opacity: 1;
+}
+
+/* ================= WAVE BACKGROUND SVG ================= */
+
+.zc-card-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.zc-card-wave path {
+    fill: currentColor;
+}
+
+/* ================= CARD CONTENT ================= */
+
+.zc-card-content {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* ================= ICON ================= */
+
+.zc-card-icon-wrapper {
+    margin-bottom: 30px;
+}
+
+.zc-card-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zc-service-card:hover .zc-card-icon {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.zc-icon-emoji {
+    font-size: 48px;
+    line-height: 1;
+}
+
+.zc-icon-text {
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: lowercase;
+    color: #fff;
+}
+
+/* ================= CARD BODY ================= */
+
+.zc-card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.zc-card-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    line-height: 1.3;
+    color: #fff;
+    max-height: 67.6px;
+    overflow: hidden;
+    word-wrap: break-word;
+    position: relative;
+}
+
+.zc-card-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 30%;
+    height: 1.3em;
+    background: linear-gradient(to right, transparent, currentColor);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.zc-card-description {
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.95;
+    margin: 0;
+    color: #fff;
+    max-height: 72px;
+    overflow: hidden;
+    word-wrap: break-word;
+    position: relative;
+}
+
+.zc-card-description::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40%;
+    height: 1.6em;
+    background: linear-gradient(to right, transparent, currentColor);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.zc-service-card:hover .zc-card-title::after,
+.zc-service-card:hover .zc-card-description::after {
+    opacity: 0.8;
+}
+
+/* ================= CTA BUTTON ================= */
+
+.zc-card-cta {
+    position: absolute;
+    bottom: 28px;
+    right: 28px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.zc-card-cta:hover {
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5),
+                0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: scale(1.08);
+    color: #fff;
+}
+
+.zc-card-cta i {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zc-card-cta:hover i {
+    transform: translateX(3px);
+}
+
+/* ================= COLOR SCHEMES ================= */
+
+.zc-card-blue   { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: #fff; }
+.zc-card-orange { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; }
+.zc-card-navy   { background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%); color: #fff; }
+.zc-card-purple { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: #fff; }
+.zc-card-green  { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+.zc-card-teal   { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); color: #fff; }
+.zc-card-pink   { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); color: #fff; }
+.zc-card-indigo { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color: #fff; }
+
+/* ================= PAGINATION DOTS ================= */
+
+.zc-services-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+    padding: 0 20px;
+}
+
+.zc-pagination-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    padding: 0;
+}
+
+.zc-pagination-dot:hover {
+    background: #94a3b8;
+    transform: scale(1.2);
+}
+
+.zc-pagination-dot.active {
+    background: #2563eb;
+    width: 32px;
+    border-radius: 5px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1400px) {
+    .zc-service-item {
+        flex: 0 0 calc(33.333% - 20px);
+        min-width: calc(33.333% - 20px);
+        max-width: calc(33.333% - 20px);
+    }
+}
+
+@media (max-width: 1200px) {
+    .s_hypersonic_services { padding: 80px 0; }
+    .zc-section-title { font-size: 36px; }
+    .zc-service-card { height: 360px; padding: 35px; }
+    .zc-card-title { font-size: 24px; }
+    .zc-card-cta { bottom: 26px; right: 26px; width: 50px; height: 50px; font-size: 16px; }
+}
+
+@media (max-width: 992px) {
+    .zc-service-item {
+        flex: 0 0 calc(50% - 15px);
+        min-width: calc(50% - 15px);
+        max-width: calc(50% - 15px);
+    }
+    .zc-services-track { gap: 20px; }
+    .zc-section-title { font-size: 32px; }
+}
+
+@media (max-width: 768px) {
+    .s_hypersonic_services { padding: 60px 0; }
+    .zc-services-header { margin-bottom: 40px; }
+    .zc-section-title { font-size: 28px; }
+
+    /* Smaller arrows on mobile */
+    .zc-nav-btn { width: 44px; height: 44px; font-size: 13px; }
+    .zc-nav-left  { left: -22px; }
+    .zc-nav-right { right: -22px; }
+    .zc-services-carousel-wrapper { padding: 0 30px; }
+
+    .zc-service-item { flex: 0 0 100%; min-width: 100%; max-width: 100%; }
+    .zc-service-card { height: 340px; padding: 30px; }
+    .zc-card-icon { width: 80px; height: 80px; }
+    .zc-icon-emoji { font-size: 42px; }
+    .zc-card-title { font-size: 22px; }
+    .zc-card-description { font-size: 14px; max-height: 67.2px; }
+    .zc-card-cta { bottom: 24px; right: 24px; width: 48px; height: 48px; font-size: 15px; }
+}
+
+@media (max-width: 576px) {
+    .zc-section-title { font-size: 24px; }
+    .zc-nav-btn { width: 40px; height: 40px; font-size: 12px; }
+    .zc-nav-left  { left: -20px; }
+    .zc-nav-right { right: -20px; }
+    .zc-services-carousel-wrapper { padding: 0 28px; }
+    .zc-services-track { gap: 15px; }
+    .zc-service-card { height: 320px; padding: 25px; }
+    .zc-card-icon { width: 70px; height: 70px; }
+    .zc-icon-emoji { font-size: 38px; }
+    .zc-card-cta { bottom: 20px; right: 20px; width: 44px; height: 44px; font-size: 14px; }
+}
+
+/* ================= EDIT MODE OVERRIDES ================= */
+
+.editor_enable .zc-services-track,
+.o_editable .zc-services-track {
+    flex-wrap: wrap;
+    transform: none !important;
+}
+
+.editor_enable .zc-service-item,
+.o_editable .zc-service-item {
+    margin-bottom: 20px;
+}
+
+.editor_enable .zc-services-pagination,
+.o_editable .zc-services-pagination {
+    display: none;
+}
+
+/* Hide arrows in edit mode so they don't block card editing */
+.editor_enable .zc-nav-btn,
+.o_editable .zc-nav-btn {
+    display: none;
+}

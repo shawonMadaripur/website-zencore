@@ -1,0 +1,76 @@
+/* ===============================================
+   ZENCORE SPLIT TITLE
+=============================================== */
+
+.s_zencore_section_title {
+    padding: 80px 0;
+    background: transparent;
+}
+
+.zc-title-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+/* LEFT SIDE */
+.zc-title-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 300px;
+}
+
+.zc-line {
+    width: 50px;
+    height: 2px;
+    background: #71BF44;
+}
+
+.zc-title {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin: 0;
+    text-transform: uppercase;
+
+    /* Text Shadow Like Your 2nd Image */
+    text-shadow:
+        0 2px 6px rgba(0,0,0,0.2),
+        0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* RIGHT SIDE */
+.zc-title-right {
+    max-width: 600px;
+}
+
+.zc-title-right p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    opacity: 0.85;
+}
+
+/* ===============================================
+   MOBILE RESPONSIVE
+=============================================== */
+
+@media (max-width: 768px) {
+
+    .zc-title-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .zc-title-right {
+        max-width: 100%;
+    }
+
+    .zc-title {
+        font-size: 26px;
+    }
+}

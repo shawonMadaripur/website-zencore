@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_zencore_whatsapp"
+            model="ir.ui.view">
+        <field name="name">res.config.settings.zencore.whatsapp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add after the last block in website settings -->
+            <xpath expr="//block[last()]" position="after">
+                <block title="WhatsApp Widget">
+                    <setting id="zencore_whatsapp_widget_setting" 
+                             help="Enable floating WhatsApp contact widget">
+                        <field name="zencore_whatsapp_enable"/>
+                        <div class="content-group" invisible="not zencore_whatsapp_enable">
+                            <!-- WhatsApp Number -->
+                            <div class="row mt16">
+                                <label for="zencore_whatsapp_number" 
+                                       string="WhatsApp Number" 
+                                       class="col-lg-3 o_light_label"/>
+                                <field name="zencore_whatsapp_number" 
+                                       placeholder="8801686606363" 
+                                       class="col-lg-8"/>
+                            </div>
+                            <div class="text-muted col-lg-8 offset-lg-3 mb-3">
+                                WhatsApp number with country code (without + or spaces)
+                            </div>
+                            
+                            <!-- Display Name -->
+                            <div class="row mt16">
+                                <label for="zencore_whatsapp_name" 
+                                       string="Display Name" 
+                                       class="col-lg-3 o_light_label"/>
+                                <field name="zencore_whatsapp_name" 
+                                       placeholder="Lauren Bennett" 
+                                       class="col-lg-8"/>
+                            </div>
+                            <div class="text-muted col-lg-8 offset-lg-3 mb-3">
+                                Name to display on the widget (e.g., Support Team, Sales Agent)
+                            </div>
+                            
+                            <!-- Status Message -->
+                            <div class="row mt16">
+                                <label for="zencore_whatsapp_status" 
+                                       string="Status Message" 
+                                       class="col-lg-3 o_light_label"/>
+                                <field name="zencore_whatsapp_status" 
+                                       placeholder="Available Now" 
+                                       class="col-lg-8"/>
+                            </div>
+                            <div class="text-muted col-lg-8 offset-lg-3 mb-3">
+                                Status text to show (e.g., Online Now, Available 24/7)
+                            </div>
+                            
+                            <!-- Button Text -->
+                            <div class="row mt16">
+                                <label for="zencore_whatsapp_button_text" 
+                                       string="Button Text" 
+                                       class="col-lg-3 o_light_label"/>
+                                <field name="zencore_whatsapp_button_text" 
+                                       placeholder="Contact" 
+                                       class="col-lg-8"/>
+                            </div>
+                            <div class="text-muted col-lg-8 offset-lg-3">
+                                Text for the action button (e.g., Chat Now, Message Us)
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_hypersonic_benefits" name="Hypersonic Benefits">
+        <section class="s_hypersonic_benefits o_cc"
+                 data-snippet="s_hypersonic_benefits"
+                 data-name="Hypersonic Benefits">
+
+            <div class="container">
+
+                <!-- Header -->
+                <div class="hc-benefits-header">
+                    <h2 class="hc-benefits-title">
+                        Why <span>ZenCore AI Automation</span>
+                    </h2>
+                    <p class="hc-benefits-subtitle">
+                        Intelligent automation that helps you move faster,
+                        scale smarter, and stay competitive.
+                    </p>
+                </div>
+
+                <!-- Grid -->
+                <div class="hc-benefits-grid">
+
+                    <div class="hc-benefit-card o_editable o_snippet_item">
+                        <div class="hc-icon"><i class="fa fa-line-chart"/></div>
+                        <h4>Increased Efficiency</h4>
+                        <p>Automate repetitive workflows and reduce manual effort.</p>
+                        <a href="#" class="hc-benefit-btn">
+                            Learn More <i class="fa fa-arrow-right"/>
+                        </a>
+                    </div>
+
+                    <div class="hc-benefit-card o_editable o_snippet_item">
+                        <div class="hc-icon"><i class="fa fa-credit-card"/></div>
+                        <h4>Cost Savings</h4>
+                        <p>Lower operational costs with optimized AI processes.</p>
+                        <a href="#" class="hc-benefit-btn">
+                            Learn More <i class="fa fa-arrow-right"/>
+                        </a>
+                    </div>
+
+                    <div class="hc-benefit-card o_editable o_snippet_item">
+                        <div class="hc-icon"><i class="fa fa-user"/></div>
+                        <h4>Personalization</h4>
+                        <p>Deliver tailored experiences that boost engagement.</p>
+                        <a href="#" class="hc-benefit-btn">
+                            Learn More <i class="fa fa-arrow-right"/>
+                        </a>
+                    </div>
+
+                    <div class="hc-benefit-card o_editable o_snippet_item">
+                        <div class="hc-icon"><i class="fa fa-expand"/></div>
+                        <h4>Scalability</h4>
+                        <p>Grow effortlessly with automation that adapts with you.</p>
+                        <a href="#" class="hc-benefit-btn">
+                            Learn More <i class="fa fa-arrow-right"/>
+                        </a>
+                    </div>
+
+                    <div class="hc-benefit-card o_editable o_snippet_item">
+                        <div class="hc-icon"><i class="fa fa-bolt"/></div>
+                        <h4>Faster Decisions</h4>
+                        <p>Real-time insights for smarter, quicker decisions.</p>
+                        <a href="#" class="hc-benefit-btn">
+                            Learn More <i class="fa fa-arrow-right"/>
+                        </a>
+                    </div>
+
+                    <div class="hc-benefit-card o_editable o_snippet_item">
+                        <div class="hc-icon"><i class="fa fa-puzzle-piece"/></div>
+                        <h4>Adaptive Solutions</h4>
+                        <p>Flexible AI systems built for evolving business needs.</p>
+                        <a href="#" class="hc-benefit-btn">
+                            Learn More <i class="fa fa-arrow-right"/>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </template>
+</odoo>

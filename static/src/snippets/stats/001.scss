@@ -1,0 +1,571 @@
+// Color Variables
+$zc-blue: #0B4F8A;
+$zc-green: #6DBE45;
+$zc-dark: #0f172a;
+$zc-gray: #64748b;
+$zc-light-gray: #f1f5f9;
+
+// Section
+.s_hypersonic_stats {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+// Background Gradients
+.zc-bg-gradient {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.3;
+  pointer-events: none;
+  
+  &-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(109, 190, 69, 0.2) 0%, transparent 70%);
+    top: -15%;
+    left: -10%;
+  }
+  
+  &-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(11, 79, 138, 0.15) 0%, transparent 70%);
+    bottom: -10%;
+    right: -5%;
+  }
+}
+
+// Content Area
+.zc-stats-content {
+  position: relative;
+  z-index: 2;
+}
+
+// Badge
+.zc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, rgba(109, 190, 69, 0.08) 0%, rgba(11, 79, 138, 0.08) 100%);
+  border: 1.5px solid rgba(109, 190, 69, 0.25);
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  color: $zc-blue;
+  margin-bottom: 28px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(109, 190, 69, 0.12) 0%, rgba(11, 79, 138, 0.12) 100%);
+    border-color: rgba(109, 190, 69, 0.4);
+  }
+}
+
+.zc-badge-icon {
+  color: $zc-green;
+  font-size: 16px;
+  animation: zc-spin 3s linear infinite;
+}
+
+@keyframes zc-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// Title
+.zc-stats-title {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  color: $zc-dark;
+  line-height: 1.25;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.zc-highlight {
+  background: linear-gradient(135deg, $zc-blue 0%, $zc-green 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  display: inline-block;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $zc-blue, $zc-green);
+    opacity: 0.2;
+    border-radius: 2px;
+  }
+}
+
+// Description
+.zc-stats-description {
+  font-size: 18px;
+  line-height: 1.7;
+  color: $zc-gray;
+  margin-bottom: 48px;
+  font-weight: 400;
+}
+
+// Stats Grid
+.zc-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 500px;
+}
+
+// Stat Item
+.zc-stat-item {
+  position: relative;
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(109, 190, 69, 0.03) 0%, rgba(11, 79, 138, 0.03) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(11, 79, 138, 0.12);
+    border-color: rgba(109, 190, 69, 0.3);
+    
+    &::before {
+      opacity: 1;
+    }
+    
+    .zc-stat-bar {
+      width: 100%;
+    }
+    
+    .zc-stat-value {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.zc-stat-value {
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, $zc-blue 0%, $zc-green 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 8px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.zc-stat-label {
+  font-size: 14px;
+  color: $zc-gray;
+  font-weight: 500;
+  line-height: 1.4;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.zc-stat-bar {
+  height: 3px;
+  background: linear-gradient(90deg, $zc-blue, $zc-green);
+  border-radius: 10px;
+  width: 40%;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: auto;
+}
+
+// Visual Wrapper
+.zc-visual-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+}
+
+// Globe Container
+.zc-globe-container {
+  position: relative;
+  width: 450px;
+  height: 450px;
+}
+
+// Decorative Circles
+.zc-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  &-1 {
+    width: 450px;
+    height: 450px;
+    border-color: rgba(109, 190, 69, 0.15);
+    animation: zc-rotate 20s linear infinite;
+  }
+  
+  &-2 {
+    width: 380px;
+    height: 380px;
+    border-color: rgba(11, 79, 138, 0.12);
+    border-style: dashed;
+    animation: zc-rotate-reverse 25s linear infinite;
+  }
+  
+  &-3 {
+    width: 310px;
+    height: 310px;
+    border-color: rgba(109, 190, 69, 0.08);
+    animation: zc-rotate 30s linear infinite;
+  }
+}
+
+@keyframes zc-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes zc-rotate-reverse {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+// Globe
+.zc-globe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 280px;
+  background: linear-gradient(135deg, rgba(11, 79, 138, 0.08) 0%, rgba(109, 190, 69, 0.08) 100%);
+  border-radius: 50%;
+  border: 3px solid rgba(109, 190, 69, 0.2);
+  overflow: hidden;
+  box-shadow: 
+    0 0 60px rgba(109, 190, 69, 0.2),
+    inset 0 0 60px rgba(11, 79, 138, 0.1);
+  animation: zc-globe-pulse 4s ease-in-out infinite;
+}
+
+@keyframes zc-globe-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 60px rgba(109, 190, 69, 0.2),
+      inset 0 0 60px rgba(11, 79, 138, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 80px rgba(109, 190, 69, 0.3),
+      inset 0 0 80px rgba(11, 79, 138, 0.15);
+  }
+}
+
+.zc-globe-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  animation: zc-globe-rotate 60s linear infinite;
+}
+
+@keyframes zc-globe-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// Continents (abstract representation)
+.zc-continent {
+  position: absolute;
+  background: linear-gradient(135deg, rgba(11, 79, 138, 0.3) 0%, rgba(109, 190, 69, 0.2) 100%);
+  border-radius: 50%;
+  
+  &-1 {
+    width: 60px;
+    height: 60px;
+    top: 30%;
+    left: 20%;
+  }
+  
+  &-2 {
+    width: 45px;
+    height: 45px;
+    top: 50%;
+    right: 25%;
+  }
+  
+  &-3 {
+    width: 35px;
+    height: 35px;
+    bottom: 30%;
+    left: 35%;
+  }
+  
+  &-4 {
+    width: 50px;
+    height: 50px;
+    top: 40%;
+    right: 15%;
+  }
+  
+  &-5 {
+    width: 30px;
+    height: 30px;
+    bottom: 25%;
+    right: 30%;
+  }
+}
+
+// Region Tags
+.zc-region-tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(109, 190, 69, 0.2);
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  color: $zc-blue;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  animation: zc-float 3s ease-in-out infinite;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.zc-region-europe {
+  top: 18%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.zc-region-asia {
+  top: 35%;
+  right: 5%;
+  animation-delay: 1s;
+}
+
+.zc-region-oceania {
+  bottom: 20%;
+  right: 15%;
+  animation-delay: 2s;
+}
+
+@keyframes zc-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.zc-region-dot {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, $zc-green, $zc-blue);
+  border-radius: 50%;
+  animation: zc-pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(109, 190, 69, 0.5);
+}
+
+@keyframes zc-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.7;
+  }
+}
+
+// Floating Dots
+.zc-float-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, $zc-green, $zc-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(109, 190, 69, 0.6);
+  animation: zc-float-particle 5s ease-in-out infinite;
+}
+
+.zc-dot-1 {
+  top: 10%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.zc-dot-2 {
+  top: 25%;
+  right: 20%;
+  animation-delay: 1.5s;
+}
+
+.zc-dot-3 {
+  bottom: 15%;
+  left: 20%;
+  animation-delay: 3s;
+}
+
+.zc-dot-4 {
+  bottom: 30%;
+  right: 10%;
+  animation-delay: 4.5s;
+}
+
+@keyframes zc-float-particle {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  25% {
+    transform: translate(10px, -15px) scale(1.2);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-8px, -25px) scale(0.9);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate(-15px, -10px) scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+// Responsive Design
+@media (max-width: 992px) {
+  .s_hypersonic_stats {
+    padding: 80px 0;
+  }
+  
+  .zc-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    max-width: 100%;
+  }
+  
+  .zc-visual-wrapper {
+    margin-top: 60px;
+    min-height: 400px;
+  }
+  
+  .zc-globe-container {
+    width: 380px;
+    height: 380px;
+  }
+  
+  .zc-circle-1 {
+    width: 380px;
+    height: 380px;
+  }
+  
+  .zc-circle-2 {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .zc-circle-3 {
+    width: 260px;
+    height: 260px;
+  }
+  
+  .zc-globe {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .s_hypersonic_stats {
+    padding: 60px 0;
+  }
+  
+  .zc-stats-title {
+    font-size: 32px;
+  }
+  
+  .zc-stats-description {
+    font-size: 16px;
+  }
+  
+  .zc-stats-grid {
+    gap: 16px;
+  }
+  
+  .zc-stat-item {
+    padding: 20px;
+  }
+  
+  .zc-stat-value {
+    font-size: 30px;
+  }
+  
+  .zc-globe-container {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .zc-circle-1 {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .zc-circle-2 {
+    width: 270px;
+    height: 270px;
+  }
+  
+  .zc-circle-3 {
+    width: 220px;
+    height: 220px;
+  }
+  
+  .zc-globe {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 576px) {
+  .zc-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .zc-region-tag {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+  
+  .zc-float-dot {
+    width: 6px;
+    height: 6px;
+  }
+}

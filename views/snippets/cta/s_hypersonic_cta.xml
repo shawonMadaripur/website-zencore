@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_hypersonic_cta" name="Hypersonic CTA">
+        <section class="s_hypersonic_cta o_cc"
+                 data-snippet="s_hypersonic_cta"
+                 data-name="Hypersonic CTA">
+
+            <div class="container">
+                <div class="hc-cta-box o_editable o_snippet_item">
+
+                    <h2 class="hc-cta-title">
+                        LET’S TALK
+                    </h2>
+
+                    <a href="#"
+                       class="hc-cta-action-box"
+                       aria-label="Read more">
+
+                        <span class="hc-cta-arrow">↗</span>
+
+                        <span class="hc-cta-link">
+                            READ MORE
+                        </span>
+
+                    </a>
+
+                </div>
+            </div>
+
+        </section>
+    </template>
+</odoo>

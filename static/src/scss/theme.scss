@@ -1,0 +1,1041 @@
+:root {
+    --zc-primary: var(--o-color-1);
+    --zc-transition: 0.28s ease;
+    --zc-radius: 20px;
+}
+
+/* ===============================
+   DESKTOP NAVBAR SHELL
+=============================== */
+
+.zc-navbar.navbar {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none;
+    padding: 20px 0;
+}
+
+/* ===============================
+   HEADER WRAPPER
+=============================== */
+
+.zc-header-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===============================
+   FLOATING HEADER CARD
+=============================== */
+
+.zc-floating-header {
+    width: 100%;
+    background: #ffffff;
+    border-radius: var(--zc-radius);
+    padding: 16px 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: 1px solid rgba(0, 0, 0, 0.04);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.06),
+        0 25px 60px rgba(0, 0, 0, 0.06);
+}
+
+/* ===============================
+   LOGO
+=============================== */
+
+.zc-logo img {
+    max-height: 46px;
+}
+
+/* ===============================
+   DESKTOP NAV
+=============================== */
+
+.zc-nav {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.zc-nav .nav-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: #2d2d2d !important;
+    letter-spacing: 0.02em;
+    padding: 6px 0 !important;
+    position: relative;
+    transition: color var(--zc-transition);
+}
+
+.zc-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--zc-primary);
+    transition: width var(--zc-transition);
+}
+
+.zc-nav .nav-link:hover::after,
+.zc-nav .nav-link.active::after {
+    width: 100%;
+}
+
+.zc-nav .nav-link:hover,
+.zc-nav .nav-link.active {
+    color: var(--zc-primary) !important;
+}
+
+/* ===============================
+   CTA BUTTON
+=============================== */
+
+.zc-cta-btn {
+    display: inline-block;
+    background: var(--zc-primary);
+    color: #fff !important;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: transform var(--zc-transition), box-shadow var(--zc-transition);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.zc-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* ======================================================
+   MOBILE HEADER STYLING (Default Odoo Navbar Only)
+====================================================== */
+
+@media (max-width: 991.98px) {
+
+    /* Ensure desktop navbar fully hidden */
+    .zc-navbar {
+        display: none !important;
+    }
+
+    /* Reset mobile navbar base */
+    header .navbar:not(.zc-navbar) {
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 12px 14px;
+        position: relative;
+        z-index: 1055;
+    }
+
+    /* Floating card look */
+    header .navbar:not(.zc-navbar) .container,
+    header .navbar:not(.zc-navbar) .container-fluid,
+    header .navbar:not(.zc-navbar) > div {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 12px 18px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow:
+            0 8px 24px rgba(0, 0, 0, 0.07),
+            0 16px 40px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* Mobile logo */
+    header .navbar:not(.zc-navbar) .navbar-brand img {
+        max-height: 34px;
+    }
+
+    /* Hamburger */
+    header .navbar:not(.zc-navbar) .navbar-toggler {
+        border: none;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+        padding: 6px 10px;
+        margin-left: auto;
+    }
+
+    header .navbar:not(.zc-navbar) .navbar-toggler:focus {
+        box-shadow: none;
+        outline: none;
+    }
+
+    /* === CRITICAL FIX: Prevent content invisibility === */
+
+    .offcanvas-backdrop {
+        z-index: 1040 !important;
+    }
+
+    .offcanvas.o_navbar_mobile {
+        z-index: 1050 !important;
+    }
+
+    #wrapwrap,
+    main,
+    #wrap {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+/* ===============================
+   OFFCANVAS MOBILE MENU
+=============================== */
+
+.offcanvas.o_navbar_mobile {
+    background: #ffffff;
+    max-width: 300px;
+}
+
+.offcanvas.o_navbar_mobile .offcanvas-body {
+    padding: 8px 20px 24px;
+}
+
+.offcanvas.o_navbar_mobile .navbar-nav .nav-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: #2d2d2d !important;
+    padding: 12px 0 !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.offcanvas.o_navbar_mobile .navbar-nav .nav-link:last-child {
+    border-bottom: none;
+}
+
+.offcanvas.o_navbar_mobile .navbar-nav .nav-link:hover {
+    color: var(--zc-primary) !important;
+}
+
+.offcanvas.o_navbar_mobile .btn-close {
+    margin: 16px 4px 8px auto;
+    opacity: 0.5;
+}
+
+.offcanvas.o_navbar_mobile .btn-close:hover {
+    opacity: 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================================================================
+   ZENCORE FOOTER v7.5  —  Dart-Sass compatible
+   ▼ Only line you need to touch to recolour counter numbers ▼ */
+$num-color: #71BF44;
+/* ================================================================ */
+
+// ── Brand colours
+$blue:       #0D508B;
+$blue-light: #1a6ab5;
+$green:      #71BF44;
+
+// ── Surfaces
+$bg-stat:    #0d1118;
+$bg-card:    #0f141c;
+$bg-surface: #161e2b;
+$bg-hover:   #1c2638;
+
+// ── Text
+$text-primary:   #f0f4f8;
+$text-secondary: #b8c5d4;
+$text-muted:     #7a90a8;
+
+// ── Borders
+$border-subtle: rgba(#fff, .06);
+$border-medium: rgba(#fff, .10);
+$border-green:  rgba($green, .30);
+$border-blue:   rgba($blue,  .40);
+
+// ── Layout
+$page-pad: clamp(24px, 5vw, 80px);
+$max-w:    1400px;
+
+// ── Mixins
+@mixin flex-center { display: flex; align-items: center; }
+@mixin abs-fill    { position: absolute; inset: 0; }
+@mixin no-events   { pointer-events: none; }
+
+// ================================================================
+//  KEYFRAMES
+// ================================================================
+@keyframes zc-shimmer   { to { left: 180%; } }
+@keyframes zc-ringpulse { 50% { transform: scale(1.8); opacity: .05; } }
+@keyframes zc-ripple {
+    70%  { box-shadow: 0 0 0 10px rgba($green, 0); }
+    100% { box-shadow: 0 0 0 0    rgba($green, 0); }
+}
+@keyframes zc-fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes zc-arrow-slide {
+    from { transform: translateX(0); }
+    to   { transform: translateX(4px); }
+}
+
+// ================================================================
+//  STATS BAR  —  v7.5
+//  Compact unified card · label above · clean number below
+// ================================================================
+.zc-stats {
+    background: #070c14;
+    padding: 24px $page-pad 28px;   // was 32px / 40px
+    position: relative;
+    overflow: hidden;
+    animation: zc-fadeUp .5s ease both;
+
+    // Soft ambient glow under card
+    &::before {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 80px;
+        background: radial-gradient(ellipse,
+            rgba($blue, .18) 0%,
+            rgba($green, .08) 40%,
+            transparent 70%
+        );
+        filter: blur(20px);
+        @include no-events;
+    }
+}
+
+// ── The visible scorecard card
+.zc-stats-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;              // was 1100px — tighter keeps it from sprawling
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    background: #0c1220;
+    border-radius: 14px;           // was 18px
+    border: 1px solid rgba(#fff, .07);
+    overflow: hidden;
+
+    // Dual-brand top glow line
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        background: linear-gradient(90deg,
+            transparent 0%,
+            $blue       18%,
+            $green      50%,
+            $blue       82%,
+            transparent 100%
+        );
+        opacity: .85;
+        z-index: 2;
+    }
+
+    // Faint top bloom
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 50%;
+        transform: translateX(-50%);
+        width: 65%;
+        height: 60px;
+        background: radial-gradient(ellipse,
+            rgba($green, .07) 0%,
+            rgba($blue, .04) 40%,
+            transparent 70%
+        );
+        @include no-events;
+    }
+}
+
+// ── Each stat cell
+.zc-stat {
+    padding: 22px 16px 20px;       // was 32px / 20px / 30px — noticeably slimmer
+    position: relative;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;                      // was 10px
+    transition: background .3s;
+
+    &:hover { background: rgba($green, .028); }
+
+    &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        inset-block: 20%;
+        right: 0;
+        width: 1px;
+        background: linear-gradient(180deg,
+            transparent 0%,
+            rgba(#fff, .07) 25%,
+            rgba(#fff, .07) 75%,
+            transparent 100%
+        );
+    }
+}
+
+.zc-stat-accent { display: none; }
+.zc-stat-ring   { display: none; }
+
+// ── Label — uppercase, above number
+.zc-stat-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    order: -1;
+}
+
+.zc-stat-label {
+    font-size: 10px;               // was 11px
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $text-muted;
+    margin: 0;
+    line-height: 1;
+}
+
+.zc-stat-sub { display: none; }
+
+// ── Number
+.zc-stat-num {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    line-height: 1;
+
+    .zc-count {
+        font-size: clamp(40px, 5.5vw, 72px);  // was clamp(52–100px) — less bulky
+        font-weight: 800;                       // was 900
+        letter-spacing: -2px;
+        color: $text-primary;
+        transition: color .3s, text-shadow .3s;
+
+        .zc-stat:hover & {
+            color: #edf9e4;
+            text-shadow: 0 0 32px rgba($green, .22);
+        }
+    }
+
+    .zc-sup {
+        font-size: clamp(18px, 2.5vw, 32px);  // was clamp(22–42px)
+        font-weight: 700;
+        color: $green;
+        letter-spacing: 0;
+        margin-left: 2px;
+        align-self: flex-start;
+        margin-top: 8px;
+        filter: drop-shadow(0 0 6px rgba($green, .45));
+    }
+}
+
+// ================================================================
+//  FOOTER MAIN
+// ================================================================
+.zc-footer {
+    // Rich layered background: deep navy base + directional blue wash + green corner breath
+    background:
+        radial-gradient(ellipse 80% 60%  at 0%   100%, rgba($blue, .22) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 45%  at 100%   0%, rgba($green, .07) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 80% at 50%  100%, rgba($blue, .10) 0%, transparent 65%),
+        linear-gradient(175deg, #0b1220 0%, #090f1a 55%, #07111e 100%);
+    position: relative;
+    overflow: hidden;
+    animation: zc-fadeUp .6s ease .12s both;
+
+    // Subtle dot-grid texture overlay
+    &::before {
+        @include abs-fill;
+        @include no-events;
+        content: '';
+        z-index: 0;
+        background-image: radial-gradient(rgba(#fff, .022) 1px, transparent 1px);
+        background-size: 26px 26px;
+        mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 40%, transparent 100%);
+    }
+}
+
+%glow-orb { position: absolute; @include no-events; }
+
+.zc-glow-bl {
+    @extend %glow-orb;
+    bottom: -120px; left: -80px;
+    width: 580px;   height: 580px;
+    background: radial-gradient(circle at 40% 60%, rgba($blue,.30) 0%, rgba($blue,.10) 40%, transparent 70%);
+}
+
+.zc-glow-tr {
+    @extend %glow-orb;
+    top: -100px; right: -80px;
+    width: 460px; height: 460px;
+    background: radial-gradient(circle at 60% 40%, rgba($green,.12) 0%, rgba($green,.04) 40%, transparent 70%);
+}
+
+.zc-glow-mid {
+    @extend %glow-orb;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba($blue,.07) 0%, transparent 65%);
+}
+
+.zc-topline {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, $blue 15%, $green 50%, $blue 85%, transparent);
+    opacity: .8;
+    box-shadow: 0 0 18px rgba($green,.18), 0 0 40px rgba($blue,.15);
+}
+
+.zc-cols {
+    position: relative;
+    z-index: 1;
+    max-width: $max-w;
+    margin-inline: auto;
+    padding: 72px $page-pad 64px;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr 1fr 1.15fr 1.35fr;
+    gap: 0 52px;
+}
+
+.zc-col h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: $text-primary;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0; bottom: 0;
+        width: 32px; height: 2px;
+        background: $green;
+        border-radius: 2px;
+        transition: width .35s ease;
+    }
+
+    .zc-col:hover &::after { width: 56px; }
+}
+
+// ================================================================
+//  COL 1 — About
+// ================================================================
+.zc-about-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: $text-secondary;
+    margin-bottom: 30px;
+}
+
+.zc-logo-box {
+    @include flex-center;
+    gap: 14px;
+    display: inline-flex;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, rgba($blue,.25), rgba($green,.10));
+    border: 1px solid rgba($green,.25);
+    border-radius: 14px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+    box-shadow: 0 0 24px rgba($blue,.15), inset 0 1px 0 rgba(#fff,.04);
+
+    &::before {
+        @include abs-fill;
+        content: '';
+        background: linear-gradient(135deg, rgba($blue,.35), rgba($green,.18));
+        opacity: 0;
+        transition: opacity .3s;
+    }
+
+    &:hover {
+        border-color: rgba($green,.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 32px rgba($blue,.35), 0 0 0 1px rgba($green,.2);
+
+        &::before { opacity: 1; }
+    }
+}
+
+.zc-logo-glow {
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 90px;  height: 90px;
+    background: radial-gradient(circle, rgba($green,.22) 0%, transparent 70%);
+    @include no-events;
+    border-radius: 50%;
+}
+
+.zc-logo-img {
+    height: 36px !important;
+    width: auto  !important;
+    object-fit: contain !important;
+    display: block !important;
+    position: relative;
+    z-index: 1;
+    filter: brightness(1.15) drop-shadow(0 0 6px rgba($green,.2));
+    transition: filter .3s;
+
+    .zc-logo-box:hover & {
+        filter: brightness(1.3) drop-shadow(0 0 10px rgba($green,.35));
+    }
+}
+
+// ================================================================
+//  COL 2 & 3 — Link lists
+// ================================================================
+.zc-link-list { display: flex; flex-direction: column; }
+
+.zc-link-item {
+    @include flex-center;
+    gap: 11px;
+    padding: 10px 0;
+    border-bottom: 1px solid $border-subtle;
+    color: $text-secondary;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color .2s, padding-left .25s;
+
+    &:last-child { border-bottom: none; }
+
+    &:hover {
+        color: $text-primary;
+        padding-left: 6px;
+
+        .zc-arr {
+            background: $green;
+            color: #fff;
+            border-color: $green;
+            transform: translateX(2px);
+        }
+    }
+}
+
+.zc-arr {
+    @include flex-center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba($green, .12);
+    border: 1px solid rgba($green, .28);
+    font-size: 8px;
+    color: $green;
+    transition: background .22s, color .22s, border-color .22s, transform .22s;
+}
+
+// ================================================================
+//  COL 4 — Information
+// ================================================================
+.zc-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-style: normal;   // override <address> default
+}
+
+.zc-info-item {
+    @include flex-center;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.zc-info-icon {
+    @include flex-center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: rgba($blue, .25);
+    border: 1px solid $border-blue;
+    font-size: 13px;
+    color: $blue-light;
+    margin-top: 1px;
+}
+
+.zc-info-text { display: flex; flex-direction: column; gap: 1px; }
+
+.zc-info-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.zc-info-val {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: $text-primary;
+    text-decoration: none;
+    transition: color .2s;
+    &:hover { color: $green; }
+}
+
+.zc-info-addr-block {
+    font-size: 13px;
+    line-height: 1.75;
+    color: $text-secondary;
+    padding: 12px 14px;
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    border-left: 3px solid rgba($green, .35);
+    border-radius: 9px;
+}
+
+.zc-app-badges {
+    @include flex-center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.zc-badge-btn {
+    @include flex-center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: $bg-surface;
+    border: 1px solid $border-medium;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: background .22s, border-color .22s, transform .22s, box-shadow .22s;
+
+    &:hover {
+        border-color: $border-green;
+        background: $bg-hover;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(#000, .2);
+    }
+
+    i { font-size: 18px; color: $green; }
+}
+
+.zc-badge-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+    small { font-size: 8.5px; color: $text-muted; text-transform: uppercase; letter-spacing: .7px; }
+    span  { font-size: 12px; font-weight: 700; color: $text-primary; }
+}
+
+// ================================================================
+//  COL 5 — Free Consultation
+// ================================================================
+.zc-consult-sub {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: $text-secondary;
+    margin-bottom: 24px;
+}
+
+// ── Minimal Modern CTA ──────────────────────────────────────────
+//   Flat card with a single green left-accent line.
+//   Clean typographic hierarchy, no excessive decoration.
+// ────────────────────────────────────────────────────────────────
+.zc-meet-btn {
+    @include flex-center;
+    justify-content: space-between;
+    gap: 12px;
+    display: flex;
+    width: 100%;
+    max-width: 260px;
+    padding: 14px 16px 14px 20px;
+    margin-bottom: 20px;
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    border-left: 3px solid $green;     // the only accent — simple, strong
+    border-radius: 10px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .28s, background .28s, transform .28s, box-shadow .28s;
+
+    // Invisible right-edge glow that reveals on hover
+    &::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        right: 0;
+        width: 60px;
+        background: linear-gradient(270deg, rgba($green, .08), transparent);
+        opacity: 0;
+        transition: opacity .3s;
+        pointer-events: none;
+    }
+
+    &:hover {
+        background: $bg-hover;
+        border-color: rgba($green, .55);
+        border-left-color: $green;
+        transform: translateX(3px);    // subtle rightward nudge feels intentional
+        box-shadow: -3px 0 18px rgba($green, .20), 0 4px 20px rgba(#000, .18);
+
+        &::after { opacity: 1; }
+
+        .zc-meet-arrow {
+            background: $green;
+            color: #fff;
+            transform: translateX(3px);
+        }
+    }
+}
+
+.zc-meet-label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    position: relative;
+    z-index: 1;
+
+    small {
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: $green;                 // green label = brand anchoring
+    }
+
+    strong {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -.2px;
+        color: $text-primary;
+        white-space: nowrap;
+    }
+}
+
+.zc-meet-arrow {
+    @include flex-center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba($green, .12);
+    color: $green;
+    font-size: 13px;
+    transition: background .25s, color .25s, transform .25s;
+    // no border — keeps it clean
+}
+
+// ── Slot pills
+.zc-slot-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.zc-slot {
+    padding: 4px 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: $text-muted;
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    border-radius: 20px;
+    cursor: default;
+    transition: color .2s, border-color .2s, background .2s;
+
+    &:hover {
+        color: $green;
+        border-color: rgba($green, .3);
+        background: rgba($green, .06);
+    }
+}
+
+// ── Policy links
+.zc-policy-links {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.zc-policy-link {
+    padding: 0 11px;
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-secondary;
+    text-decoration: none;
+    border-right: 1px solid $border-medium;
+    line-height: 1;
+    transition: color .2s;
+
+    &:first-child { padding-left: 0; }
+    &:last-child  { border-right: none; }
+    &:hover       { color: $green; }
+}
+
+// ── Social icons
+.zc-socials { display: flex; gap: 9px; }
+
+.zc-soc {
+    @include flex-center;
+    justify-content: center;
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: $bg-surface;
+    border: 1px solid $border-medium;
+    font-size: 14px;
+    color: $text-secondary;
+    text-decoration: none;
+    transition: background .22s, border-color .22s, color .22s, transform .22s, box-shadow .22s;
+
+    &:hover {
+        background: $blue;
+        border-color: $blue;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba($blue, .45);
+    }
+}
+
+// ================================================================
+//  COPYRIGHT BAR
+// ================================================================
+.zc-copy-bar {
+    position: relative;
+    z-index: 1;
+    background: rgba(#000, .45);
+    border-top: 1px solid $border-subtle;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.zc-copy-inner {
+    @include flex-center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    max-width: $max-w;
+    margin-inline: auto;
+    padding: 18px $page-pad;
+}
+
+.zc-copy-text {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: $text-secondary;
+    margin: 0;
+
+    a { color: $green; text-decoration: none; }
+}
+
+.zc-copy-right {
+    @include flex-center;
+    gap: 8px;
+    font-size: 12px;
+    color: $text-secondary;
+}
+
+.zc-pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $green;
+    box-shadow: 0 0 0 0 rgba($green, .5);
+    animation: zc-ripple 2.5s ease-in-out infinite;
+}
+
+// ================================================================
+//  RESPONSIVE
+// ================================================================
+@media (max-width: 1100px) {
+    .zc-cols {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 48px;
+    }
+    .zc-col:first-child { grid-column: 1 / -1; }
+    .zc-stat { padding: 20px 12px 18px; }
+}
+
+@media (max-width: 768px) {
+    .zc-stats { padding: 20px $page-pad 24px; }
+
+    .zc-stats-inner {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+    }
+
+    .zc-stat {
+        padding: 20px 24px;
+
+        &:not(:last-child)::after {
+            inset-block: auto;
+            bottom: 0;
+            inset-inline: 14%;
+            width: auto;
+            height: 1px;
+            background: linear-gradient(90deg,
+                transparent, rgba(#fff, .06), transparent
+            );
+        }
+    }
+
+    .zc-cols {
+        grid-template-columns: repeat(2, 1fr);
+        padding-block: 48px;
+        row-gap: 40px;
+    }
+
+    .zc-col:first-child,
+    .zc-col:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+    .zc-stat { padding: 18px 20px; }
+
+    .zc-cols {
+        grid-template-columns: 1fr;
+        padding-block: 40px;
+        row-gap: 36px;
+    }
+
+    .zc-col:first-child,
+    .zc-col:last-child { grid-column: auto; }
+
+    .zc-copy-inner { flex-direction: column; text-align: center; }
+}

@@ -1,0 +1,753 @@
+/* =========================================================
+   ZENCORE HERO v5.1 — Editorial Collage · Premium Edition
+   File   : static/src/snippets/hero/002.scss
+   Brand  : #71BF44 (green) · #0D508B (blue)
+
+   v5.1 fixes:
+     ① Removed duplicate trust row (left column)
+     ② Collage: sm1/sm2 kept strictly in left 34% zone
+     ③ AI network background: nodes + lines, fade-in ONCE
+        — not continuous, plays on load and stays static
+   ========================================================= */
+
+.s_hypersonic_hero_v2 {
+
+    /* ── Tokens ─────────────────────────────────────── */
+    --zh-green:      #71BF44;
+    --zh-green-dk:   #5aa334;
+    --zh-blue:       #0D508B;
+    --zh-blue-dk:    #093d6b;
+    --zh-text:       #0d1626;
+    --zh-sub:        #455a70;
+    --zh-muted:      #8a9eb5;
+    --zh-bg:         #f6f9fc;
+    --zh-white:      #ffffff;
+    --zh-r-sm:       14px;
+    --zh-r-md:       22px;
+    --zh-r-lg:       30px;
+
+    /* ── Shell ──────────────────────────────────────── */
+    background:  var(--zh-bg);
+    min-height:  92vh;
+    display:     flex;
+    align-items: stretch;
+    position:    relative;
+    overflow:    hidden;
+    padding:     0;
+
+    /* ── ③ AI Network Background Layer ─────────────────
+       Pure CSS node/line pattern — simulates AI neural
+       network or Odoo module connections.
+       Uses radial-gradient "nodes" + linear-gradient
+       "edge lines" tiled across a 180×180 cell.
+       Fades in ONCE with zh-bg-reveal (plays once,
+       then stays at final opacity forever).
+    ────────────────────────────────────────────────── */
+    &::before {
+        content:    '';
+        position:   absolute;
+        inset:      0;
+        z-index:    0;
+        pointer-events: none;
+
+        /* Node dots at cell intersections */
+        background-image:
+            /* Node — green, large */
+            radial-gradient(circle 2.5px at 50px  50px,  rgba(113,191,68,0.22) 100%, transparent 100%),
+            /* Node — blue, large */
+            radial-gradient(circle 2.5px at 130px 50px,  rgba(13,80,139,0.18)  100%, transparent 100%),
+            /* Node — green, small */
+            radial-gradient(circle 1.5px at 90px  130px, rgba(113,191,68,0.16) 100%, transparent 100%),
+            /* Node — blue, small */
+            radial-gradient(circle 1.5px at 10px  130px, rgba(13,80,139,0.14)  100%, transparent 100%),
+            /* Node — accent */
+            radial-gradient(circle 2px   at 170px 90px,  rgba(113,191,68,0.15) 100%, transparent 100%),
+            /* Horizontal edge line — green tint */
+            linear-gradient(90deg, transparent 0px, rgba(113,191,68,0.055) 1px, transparent 2px),
+            /* Vertical edge line — blue tint */
+            linear-gradient(0deg,  transparent 0px, rgba(13,80,139,0.045)  1px, transparent 2px),
+            /* Diagonal connection — very faint */
+            linear-gradient(45deg, transparent 0px, rgba(13,80,139,0.025)  1px, transparent 2px);
+
+        background-size:
+            180px 180px,
+            180px 180px,
+            180px 180px,
+            180px 180px,
+            180px 180px,
+            90px 90px,
+            90px 90px,
+            180px 180px;
+
+        /* Fade radially — centre stays clean for content */
+        mask-image: radial-gradient(
+            ellipse 85% 85% at 50% 50%,
+            rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 55%, transparent 100%
+        );
+
+        /* Fade IN once — starts invisible, arrives at opacity 1 */
+        opacity:   0;
+        animation: zh-bg-reveal 1.6s ease 0.3s forwards;
+    }
+
+    /* Brand corner blobs */
+    &::after {
+        content:    '';
+        position:   absolute;
+        inset:      0;
+        z-index:    0;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse 44% 52% at -5% -5%,   rgba(113,191,68,0.09) 0%, transparent 62%),
+            radial-gradient(ellipse 50% 55% at 106% 106%, rgba(13,80,139,0.08)  0%, transparent 62%),
+            radial-gradient(ellipse 36% 40% at 105%   0%, rgba(113,191,68,0.05) 0%, transparent 58%);
+    }
+}
+
+/* Background fade-in — plays once, never loops */
+@keyframes zh-bg-reveal {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Canvas — removed */
+#zc-hero-canvas { display: none !important; }
+
+/* ── Structural wrapper ─────────────────────────── */
+.zc-hero-wrapper {
+    position:    relative;
+    z-index:     1;
+    width:       100%;
+    display:     flex;
+    align-items: stretch;
+}
+
+/* ── Page grid — 44 / 56 ────────────────────────── */
+.zc-hero-inner {
+    display:               grid;
+    grid-template-columns: 44fr 56fr;
+    align-items:           center;
+    width:                 100%;
+    max-width:             1400px;
+    margin:                0 auto;
+    padding:               72px clamp(28px, 4.5vw, 80px);
+    gap:                   clamp(36px, 4vw, 72px);
+    min-height:            92vh;
+    box-sizing:            border-box;
+}
+
+/* ══════════════════════════════════════════════════
+   LEFT — text block
+══════════════════════════════════════════════════ */
+.zc-hero-left {
+    display:         flex;
+    flex-direction:  column;
+    justify-content: center;
+}
+
+/* ── Eyebrow ────────────────────────────────────── */
+.zc-hero-label {
+    display:       inline-flex;
+    align-items:   center;
+    gap:           9px;
+    margin-bottom: 22px;
+    opacity:       0;
+    animation:     zh-up 0.45s ease 0.05s forwards;
+}
+
+.zc-eyebrow-dot {
+    width:         8px;
+    height:        8px;
+    border-radius: 50%;
+    background:    var(--zh-green);
+    flex-shrink:   0;
+    box-shadow:    0 0 0 3px rgba(113,191,68,0.20);
+}
+
+.zc-label-text {
+    font-size:      10.5px;
+    font-weight:    700;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    color:          var(--zh-green-dk);
+}
+
+/* ── Headline ───────────────────────────────────── */
+.zc-hero-title {
+    font-family:    -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    margin:         0 0 26px;
+    line-height:    1.0;
+    opacity:        0;
+    animation:      zh-up 0.55s cubic-bezier(0.22,1,0.36,1) 0.14s forwards;
+}
+
+.zc-title-thin {
+    display:        block;
+    font-size:      clamp(38px, 4vw, 64px);
+    font-weight:    300;
+    color:          var(--zh-sub);
+    letter-spacing: -1.8px;
+    line-height:    1.1;
+    margin-bottom:  4px;
+}
+
+/* Typewriter clip reveal — plays once */
+.zc-title-bold {
+    display:        block;
+    font-size:      clamp(58px, 6.5vw, 104px);
+    font-weight:    900;
+    color:          var(--zh-blue);
+    letter-spacing: -4px;
+    line-height:    0.95;
+    margin-left:    -3px;
+    white-space:    nowrap;
+    clip-path:      inset(0 100% 0 0);
+    animation:      zh-type 0.65s steps(12, end) 0.42s forwards;
+}
+
+@keyframes zh-type {
+    to { clip-path: inset(0 0% 0 0); }
+}
+
+.zc-title-end {
+    display:        block;
+    font-size:      clamp(34px, 3.6vw, 58px);
+    font-weight:    600;
+    color:          var(--zh-text);
+    letter-spacing: -1.5px;
+    line-height:    1.15;
+}
+
+.zc-period { color: var(--zh-green); }
+
+/* ── Subtitle ───────────────────────────────────── */
+.zc-hero-subtitle {
+    font-size:     15.5px;
+    line-height:   1.80;
+    color:         var(--zh-sub);
+    max-width:     400px;
+    margin-bottom: 36px;
+    opacity:       0;
+    animation:     zh-up 0.45s ease 0.28s forwards;
+}
+
+/* ── Buttons ────────────────────────────────────── */
+.zc-hero-actions {
+    display:       flex;
+    align-items:   center;
+    gap:           12px;
+    flex-wrap:     wrap;
+    /* ① No margin-bottom — trust row removed from left column */
+    opacity:       0;
+    animation:     zh-up 0.45s ease 0.38s forwards;
+}
+
+.zc-btn-primary {
+    display:         inline-flex;
+    align-items:     center;
+    gap:             8px;
+    height:          52px;
+    padding:         0 32px;
+    border-radius:   100px;
+    background:      var(--zh-blue);
+    color:           #ffffff;
+    font-size:       14px;
+    font-weight:     600;
+    border:          2px solid var(--zh-blue);
+    text-decoration: none;
+    white-space:     nowrap;
+    line-height:     1;
+    box-shadow:      0 4px 22px rgba(13,80,139,0.32), 0 1px 5px rgba(0,0,0,0.08);
+    transition:      background 0.22s, transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+
+    span { color: #ffffff; }
+    i    { color: #ffffff; font-size: 11px; }
+
+    &:hover {
+        background:      var(--zh-green);
+        border-color:    var(--zh-green);
+        transform:       translateY(-2px);
+        box-shadow:      0 14px 36px rgba(113,191,68,0.32);
+        color:           #ffffff;
+        text-decoration: none;
+    }
+    &:active { transform: translateY(0); }
+}
+
+.zc-btn-ghost {
+    display:         inline-flex;
+    align-items:     center;
+    gap:             6px;
+    height:          52px;
+    padding:         0 28px;
+    border-radius:   100px;
+    background:      transparent;
+    color:           var(--zh-text);
+    font-size:       14px;
+    font-weight:     600;
+    border:          2px solid rgba(13,80,139,0.16);
+    text-decoration: none;
+    white-space:     nowrap;
+    line-height:     1;
+    transition:      border-color 0.22s, background 0.22s, color 0.22s, transform 0.22s;
+
+    i { color: var(--zh-blue); font-size: 11px; transition: color 0.22s; }
+
+    &:hover {
+        border-color:    var(--zh-blue);
+        background:      rgba(13,80,139,0.05);
+        color:           var(--zh-blue);
+        transform:       translateY(-2px);
+        text-decoration: none;
+        i { color: var(--zh-blue); }
+    }
+}
+
+/* ══════════════════════════════════════════════════
+   RIGHT — IMAGE COLLAGE
+   ② Fixed zone boundaries:
+      Left zone  (0 → 34%)  : mini, sm1, sm2
+      Gap        (34% → 37%): breathing room
+      Right zone (37% → 100%): main card
+══════════════════════════════════════════════════ */
+.zc-hero-right {
+    display:       flex;
+    align-items:   center;
+    align-self:    stretch;
+    padding-block: 20px;
+}
+
+.zc-hero-image-outer {
+    position:   relative;
+    width:      100%;
+    height:     clamp(480px, 66vh, 640px);
+}
+
+/* ── A) Main card — premium gradient-ring frame ─── */
+.zc-card-main {
+    position:      absolute;
+    right:         0;
+    top:           0;
+    width:         62%;
+    height:        100%;
+    border-radius: var(--zh-r-lg);
+    /* 3-layer effect: gradient ring → white gap → image */
+    background:    linear-gradient(160deg,
+                       rgba(113,191,68,0.75)  0%,
+                       rgba(13,80,139,0.90)   50%,
+                       rgba(113,191,68,0.65) 100%);
+    padding:       3px;
+    box-shadow:
+        0 28px 80px rgba(13,80,139,0.22),
+        0  8px 28px rgba(0,0,0,0.10),
+        0  0   0   7px rgba(255,255,255,0.80);
+    opacity:       0;
+    animation:     zh-right 0.75s cubic-bezier(0.22,1,0.36,1) 0.18s forwards;
+    overflow:      visible;
+
+    /* White inner ring */
+    &::before {
+        content:        '';
+        position:       absolute;
+        inset:          3px;
+        border-radius:  calc(var(--zh-r-lg) - 2px);
+        border:         2.5px solid rgba(255,255,255,0.90);
+        z-index:        2;
+        pointer-events: none;
+        /* Subtle inner glow */
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.60);
+    }
+
+    img {
+        width:         100%;
+        height:        100%;
+        object-fit:    cover;
+        display:       block;
+        border-radius: calc(var(--zh-r-lg) - 3px);
+        transition:    transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+        position:      relative;
+        z-index:       0;
+    }
+
+    &:hover img { transform: scale(1.035); }
+
+    /* Bottom vignette */
+    &::after {
+        content:        '';
+        position:       absolute;
+        inset:          3px;
+        border-radius:  calc(var(--zh-r-lg) - 2px);
+        background:     linear-gradient(
+            180deg,
+            transparent          42%,
+            rgba(13,80,139,0.10) 72%,
+            rgba(13,80,139,0.32) 100%
+        );
+        pointer-events: none;
+        z-index:        1;
+    }
+
+    /* Corner L-marks for studio/premium look */
+    .zc-corner-tl,
+    .zc-corner-tr,
+    .zc-corner-bl,
+    .zc-corner-br {
+        position:   absolute;
+        width:      20px;
+        height:     20px;
+        z-index:    4;
+    }
+    .zc-corner-tl { top: 9px;    left: 9px;
+        border-top:  2.5px solid rgba(255,255,255,0.95);
+        border-left: 2.5px solid rgba(255,255,255,0.95);
+        border-radius: 12px 0 0 0; }
+    .zc-corner-tr { top: 9px;    right: 9px;
+        border-top:   2.5px solid rgba(255,255,255,0.95);
+        border-right: 2.5px solid rgba(255,255,255,0.95);
+        border-radius: 0 12px 0 0; }
+    .zc-corner-bl { bottom: 9px; left: 9px;
+        border-bottom: 2.5px solid rgba(255,255,255,0.95);
+        border-left:   2.5px solid rgba(255,255,255,0.95);
+        border-radius: 0 0 0 12px; }
+    .zc-corner-br { bottom: 9px; right: 9px;
+        border-bottom: 2.5px solid rgba(255,255,255,0.95);
+        border-right:  2.5px solid rgba(255,255,255,0.95);
+        border-radius: 0 0 12px 0; }
+}
+
+/* ── Top badge — floats over top-right of main ────── */
+.zc-badge-top {
+    position:      absolute;
+    top:           18px;
+    right:         18px;
+    z-index:       6;
+    background:    var(--zh-white);
+    border-radius: 100px;
+    padding:       8px 16px 8px 9px;
+    display:       flex;
+    align-items:   center;
+    gap:           8px;
+    box-shadow:    0 6px 22px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.05);
+    white-space:   nowrap;
+    opacity:       0;
+    animation:     zh-down 0.45s ease 0.55s forwards;
+
+    .zc-badge-dot {
+        width:           28px;
+        height:          28px;
+        border-radius:   50%;
+        background:      linear-gradient(135deg, var(--zh-blue), var(--zh-green));
+        display:         flex;
+        align-items:     center;
+        justify-content: center;
+        flex-shrink:     0;
+        i { color: #fff; font-size: 10px; }
+    }
+
+    .zc-badge-inner { display: flex; flex-direction: column; gap: 1px; }
+    .zc-badge-num   { font-size: 13.5px; font-weight: 800; color: var(--zh-text); line-height: 1; }
+    .zc-badge-lbl   { font-size:  9.5px; font-weight: 600; color: var(--zh-muted); line-height: 1; }
+}
+
+/* ── B) Mini card — top-left, premium border ──────── */
+.zc-card-mini {
+    position:      absolute;
+    left:          0;
+    top:           0;
+    width:         33%;
+    height:        45%;
+    border-radius: var(--zh-r-md);
+    /* Thin gradient border via outline technique */
+    background:    linear-gradient(145deg, var(--zh-green) 0%, var(--zh-blue) 100%);
+    padding:       2.5px;
+    box-shadow:
+        0 14px 44px rgba(13,80,139,0.16),
+        0  3px 10px rgba(0,0,0,0.08),
+        0  0   0   5px rgba(255,255,255,0.75);
+    z-index:       3;
+    opacity:       0;
+    animation:     zh-up 0.65s cubic-bezier(0.22,1,0.36,1) 0.32s forwards;
+    overflow:      visible;
+
+    /* Image clipping wrapper inside border */
+    .zc-card-inner {
+        width:         100%;
+        height:        100%;
+        border-radius: calc(var(--zh-r-md) - 2px);
+        overflow:      hidden;
+        position:      relative;
+
+        img {
+            width:      100%;
+            height:     100%;
+            object-fit: cover;
+            display:    block;
+            transition: transform 0.8s ease;
+        }
+    }
+
+    &:hover .zc-card-inner img { transform: scale(1.05); }
+
+    .zc-mini-label {
+        position:   absolute;
+        bottom:     2.5px;
+        left:       2.5px;
+        right:      2.5px;
+        border-radius: 0 0 calc(var(--zh-r-md) - 2px) calc(var(--zh-r-md) - 2px);
+        background: linear-gradient(transparent, rgba(13,80,139,0.72));
+        padding:    22px 12px 10px;
+        z-index:    2;
+
+        span {
+            font-size:      9.5px;
+            font-weight:    700;
+            color:          rgba(255,255,255,0.94);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+    }
+}
+
+/* ── C) Small card 1 — mid-left, white-border frame ─ */
+.zc-card-sm1 {
+    position:      absolute;
+    left:          0;
+    top:           calc(45% + 8px);
+    width:         30%;
+    height:        26%;
+    border-radius: var(--zh-r-sm);
+    /* White border card like a premium photo print */
+    background:    var(--zh-white);
+    padding:       4px;
+    box-shadow:
+        0 14px 40px rgba(13,80,139,0.16),
+        0  4px 12px rgba(0,0,0,0.09),
+        0  0   0   4px rgba(255,255,255,0.85);
+    z-index:       3;
+    transform:     rotate(-1.5deg);
+    opacity:       0;
+    animation:     zh-sm1-in 0.65s cubic-bezier(0.22,1,0.36,1) 0.44s forwards;
+    overflow:      visible;
+
+    .zc-card-inner {
+        width:         100%;
+        height:        100%;
+        border-radius: calc(var(--zh-r-sm) - 3px);
+        overflow:      hidden;
+
+        img {
+            width:      100%;
+            height:     100%;
+            object-fit: cover;
+            display:    block;
+            transition: transform 0.8s ease;
+        }
+    }
+
+    &:hover .zc-card-inner img { transform: scale(1.06); }
+
+    /* Bottom green accent strip like a photo caption line */
+    &::after {
+        content:       '';
+        position:      absolute;
+        bottom:        -1px;
+        left:          15%;
+        right:         15%;
+        height:        3px;
+        background:    linear-gradient(90deg, transparent, var(--zh-green), transparent);
+        border-radius: 0 0 3px 3px;
+    }
+}
+
+@keyframes zh-sm1-in {
+    from { opacity: 0; transform: translateY(20px) rotate(-1.5deg); }
+    to   { opacity: 1; transform: translateY(0)    rotate(-1.5deg); }
+}
+
+/* ── D) Small card 2 — bottom-left, blue gradient frame ─ */
+.zc-card-sm2 {
+    position:      absolute;
+    left:          3%;
+    bottom:        0;
+    width:         28%;
+    height:        24%;
+    border-radius: var(--zh-r-sm);
+    background:    linear-gradient(135deg, var(--zh-blue) 0%, var(--zh-green) 100%);
+    padding:       2.5px;
+    box-shadow:
+        0 16px 48px rgba(13,80,139,0.20),
+        0  4px 14px rgba(0,0,0,0.10),
+        0  0   0   5px rgba(255,255,255,0.80);
+    z-index:       4;
+    transform:     rotate(2deg);
+    opacity:       0;
+    animation:     zh-sm2-in 0.65s cubic-bezier(0.22,1,0.36,1) 0.54s forwards;
+    overflow:      visible;
+
+    .zc-card-inner {
+        width:         100%;
+        height:        100%;
+        border-radius: calc(var(--zh-r-sm) - 2px);
+        overflow:      hidden;
+
+        img {
+            width:      100%;
+            height:     100%;
+            object-fit: cover;
+            display:    block;
+            transition: transform 0.8s ease;
+        }
+    }
+
+    &:hover .zc-card-inner img { transform: scale(1.06); }
+}
+
+@keyframes zh-sm2-in {
+    from { opacity: 0; transform: translateY(20px) rotate(2deg); }
+    to   { opacity: 1; transform: translateY(0)    rotate(2deg); }
+}
+
+/* ── Client proof bar — bottom of main card ───────── */
+/* ① Single instance — only in right column */
+.zc-client-bar {
+    position:      absolute;
+    bottom:        0;
+    right:         0;
+    width:         62%;   /* matches main card width */
+    z-index:       6;
+    background:    var(--zh-white);
+    border-radius: 0 0 var(--zh-r-lg) var(--zh-r-lg);
+    padding:       12px 20px 14px;
+    display:       flex;
+    align-items:   center;
+    gap:           12px;
+    box-shadow:    0 -1px 0 rgba(13,80,139,0.06),
+                   0 -6px 20px rgba(0,0,0,0.04);
+    opacity:       0;
+    animation:     zh-up 0.45s ease 0.65s forwards;
+}
+
+.zc-client-bar-avatars {
+    display:     flex;
+    flex-shrink: 0;
+
+    .zc-clav {
+        width:           32px;
+        height:          32px;
+        border-radius:   50%;
+        border:          2.5px solid var(--zh-white);
+        background:      #eef2f7;
+        margin-left:     -9px;
+        display:         flex;
+        align-items:     flex-end;       /* icon sits at bottom — natural human silhouette */
+        justify-content: center;
+        overflow:        hidden;
+        box-shadow:      0 1px 4px rgba(13,80,139,0.12);
+
+        &:first-child  { margin-left: 0; }
+        /* Subtle tint variation per avatar */
+        &:nth-child(1) { background: #deeaf7; }
+        &:nth-child(2) { background: #e2f5e0; }
+        &:nth-child(3) { background: #deeaf7; }
+        &:nth-child(4) { background: #f0f4f8; }
+
+        i {
+            font-size:  18px;        /* large so it fills the circle */
+            color:      var(--zh-blue);
+            opacity:    0.65;
+            line-height: 1;
+            margin-bottom: -2px;     /* crop feet slightly for a cleaner look */
+        }
+
+        &:nth-child(2) i { color: var(--zh-green); }
+        &:nth-child(4) i { color: var(--zh-blue-dk); opacity: 0.55; }
+    }
+}
+
+.zc-client-bar-txt {
+    flex: 1;
+    strong { display: block; font-size: 12.5px; font-weight: 700; color: var(--zh-text); line-height: 1.3; }
+    span   { font-size: 11px; color: var(--zh-muted); }
+}
+
+.zc-client-bar-stars { color: #f5a423; font-size: 11px; letter-spacing: 0.5px; flex-shrink: 0; }
+
+/* ══════════════════════════════════════════════════
+   ONE-SHOT ENTRANCE ANIMATIONS — never loop
+══════════════════════════════════════════════════ */
+@keyframes zh-up {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes zh-right {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes zh-down {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0);     }
+}
+
+/* ══════════════════════════════════════════════════
+   EDITOR MODE — freeze everything instantly
+   Odoo adds body.o_website_builder in edit mode
+══════════════════════════════════════════════════ */
+body.o_website_builder .s_hypersonic_hero_v2 {
+
+    *,
+    *::before,
+    *::after {
+        animation:  none !important;
+        opacity:    1    !important;
+        transform:  none !important;
+        clip-path:  none !important;
+    }
+
+    /* Keep hover transitions for editing feedback */
+    .zc-btn-primary,
+    .zc-btn-ghost {
+        transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s !important;
+    }
+
+    .zc-card-main img,
+    .zc-card-mini img,
+    .zc-card-sm1 img,
+    .zc-card-sm2 img {
+        transition: transform 0.25s ease !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 1200px) {
+    .zc-hero-inner        { padding: 68px clamp(24px,3.5vw,56px); gap: 48px; }
+    .zc-hero-image-outer  { height: clamp(440px,62vh,580px); }
+}
+
+@media (max-width: 960px) {
+    .zc-hero-inner {
+        grid-template-columns: 1fr;
+        min-height:            auto;
+        padding:               60px 32px 52px;
+        gap:                   44px;
+    }
+    .zc-hero-right        { align-self: auto; padding-block: 0; }
+    .zc-hero-image-outer  { height: clamp(380px,52vw,520px); }
+}
+
+@media (max-width: 576px) {
+    .zc-hero-inner        { padding: 48px 20px 44px; gap: 36px; }
+    .zc-title-thin        { font-size: 34px; }
+    .zc-title-bold        { font-size: 58px; letter-spacing: -3px; }
+    .zc-title-end         { font-size: 30px; }
+    .zc-hero-subtitle     { font-size: 14.5px; }
+    .zc-hero-actions      { flex-direction: column; align-items: flex-start; }
+    .zc-hero-image-outer  { height: 360px; }
+    .zc-card-main         { width: 64%; }
+    .zc-card-mini         { width: 33%; }
+    .zc-card-sm1          { width: 30%; }
+    .zc-card-sm2          { width: 28%; }
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ══════════════════════════════════════════════════════════════
+         IMPORTANT:
+         We do NOT disable website.template_header_default here.
+         Our header.xml inherits it (inherit_id="website.template_header_default")
+         so it MUST remain active — it is our parent template.
+         Our xpath replaces its <nav> with our custom one.
+    ══════════════════════════════════════════════════════════════════ -->
+
+    <!-- ── WhatsApp Widget Configuration ── -->
+    <record id="zencore_whatsapp_enable" model="ir.config_parameter">
+        <field name="key">website_zencore.whatsapp_enable</field>
+        <field name="value">True</field>
+    </record>
+
+    <record id="zencore_whatsapp_number" model="ir.config_parameter">
+        <field name="key">website_zencore.whatsapp_number</field>
+        <field name="value">8801686606363</field>
+    </record>
+
+    <record id="zencore_whatsapp_name" model="ir.config_parameter">
+        <field name="key">website_zencore.whatsapp_name</field>
+        <field name="value">Shafiqul Islam</field>
+    </record>
+
+    <record id="zencore_whatsapp_status" model="ir.config_parameter">
+        <field name="key">website_zencore.whatsapp_status</field>
+        <field name="value">Available Now</field>
+    </record>
+
+    <record id="zencore_whatsapp_button_text" model="ir.config_parameter">
+        <field name="key">website_zencore.whatsapp_button_text</field>
+        <field name="value">Contact</field>
+    </record>
+
+</odoo>

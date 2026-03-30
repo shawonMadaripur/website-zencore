@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="s_hypersonic_partners" name="Hypersonic Partners">
+    <section class="s_hypersonic_partners o_snippet o_cc o_cc2"
+             data-name="Hypersonic Partners">
+
+        <!-- Carousel Wrapper -->
+        <div class="hc-partners-marquee-wrapper">
+            <div class="hc-partners-marquee">
+
+                <!-- TRACK -->
+                <div class="hc-partners-track">
+
+                    <!-- ROW (EDITOR CONTROLS WORK HERE) -->
+                    <div class="row flex-nowrap hc-partners-row">
+
+                        <!-- CARD -->
+                        <div class="col-auto hc-partner-col">
+                            <div class="hc-partner-card">
+                                <img src="/web/image/website.s_company_logo_1"
+                                     data-oe-type="image"
+                                     data-oe-editable="true"
+                                     alt="Partner Logo"/>
+                            </div>
+                        </div>
+
+                        <div class="col-auto hc-partner-col">
+                            <div class="hc-partner-card">
+                                <img src="/web/image/website.s_company_logo_2"
+                                     data-oe-type="image"
+                                     data-oe-editable="true"
+                                     alt="Partner Logo"/>
+                            </div>
+                        </div>
+
+                        <div class="col-auto hc-partner-col">
+                            <div class="hc-partner-card">
+                                <img src="/web/image/website.s_company_logo_3"
+                                     data-oe-type="image"
+                                     data-oe-editable="true"
+                                     alt="Partner Logo"/>
+                            </div>
+                        </div>
+
+                        <div class="col-auto hc-partner-col">
+                            <div class="hc-partner-card">
+                                <img src="/web/image/website.s_company_logo_4"
+                                     data-oe-type="image"
+                                     data-oe-editable="true"
+                                     alt="Partner Logo"/>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+</template>
+
+</odoo>

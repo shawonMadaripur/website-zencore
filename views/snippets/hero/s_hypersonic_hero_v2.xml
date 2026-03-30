@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    ═══════════════════════════════════════════════════════
+    ZENCORE HERO v5.1 — Editorial Collage · Premium
+    File: views/snippets/hero/s_hypersonic_hero_v2.xml
+
+    v5.1 changes:
+      ① zc-trust-row REMOVED from left column — was duplicate
+         "500+ Happy Clients" already shown in client bar
+         at bottom of right image card
+      ② Collage positioning fixed — sm1/sm2 within left 34%
+    ═══════════════════════════════════════════════════════
+    -->
+
+    <template id="s_hypersonic_hero_v2"
+              name="ZenCore Premium Hero – Editorial Edition">
+
+        <section class="s_hypersonic_hero_v2"
+                 data-name="ZenCore Premium Hero"
+                 data-snippet="s_hypersonic_hero_v2"
+                 data-oe-thumbnail="/website_zencore/static/src/images/snippets_thumbs/s_hypersonic_hero_v2.png">
+
+            <div class="zc-hero-wrapper">
+                <div class="zc-hero-inner">
+
+                    <!-- ════════════════════════
+                         LEFT — text column
+                    ════════════════════════ -->
+                    <div class="zc-hero-left">
+
+                        <!-- Eyebrow -->
+                        <div class="zc-hero-label">
+                            <div class="zc-eyebrow-dot"/>
+                            <span class="zc-label-text o_editable">
+                                Trusted Odoo Silver Partner
+                            </span>
+                        </div>
+
+                        <!-- Headline -->
+                        <h1 class="zc-hero-title">
+                            <span class="zc-title-thin o_editable">Empowering</span>
+                            <span class="zc-title-bold o_editable">Businesses</span>
+                            <span class="zc-title-end o_editable">Through Technology<span class="zc-period">.</span></span>
+                        </h1>
+
+                        <!-- Subtitle -->
+                        <p class="zc-hero-subtitle o_editable">
+                            We deliver scalable ERP implementations,
+                            custom development and seamless integrations
+                            tailored for growing businesses across Asia and beyond.
+                        </p>
+
+                        <!-- CTA buttons -->
+                        <div class="zc-hero-actions">
+                            <a href="/contactus" class="zc-btn-primary o_editable_link">
+                                <span>Book Consultation</span>
+                                <i class="fa fa-arrow-right" style="pointer-events:none;"/>
+                            </a>
+                            <a href="/services" class="zc-btn-ghost o_editable_link">
+                                <span>View Services</span>
+                                <i class="fa fa-chevron-right" style="pointer-events:none;"/>
+                            </a>
+                        </div>
+
+                        <!--
+                            ① Trust row REMOVED — duplicate of client bar
+                               in right image column.
+                        -->
+
+                    </div>
+
+                    <!-- ════════════════════════
+                         RIGHT — image collage
+                    ════════════════════════ -->
+                    <div class="zc-hero-right">
+                        <div class="zc-hero-image-outer">
+
+                            <!-- A) Main card — premium gradient-ring frame -->
+                            <div class="zc-card-main o_editable_media">
+                                <!-- Corner L-marks for studio premium feel -->
+                                <div class="zc-corner-tl"/>
+                                <div class="zc-corner-tr"/>
+                                <div class="zc-corner-bl"/>
+                                <div class="zc-corner-br"/>
+                                <img src="/web/image/website.s_media_list_default_image_4"
+                                     alt="ZenCore ERP Solutions"
+                                     loading="eager"/>
+                            </div>
+
+                            <!-- Badge — floats top-right of main card -->
+                            <div class="zc-badge-top">
+                                <div class="zc-badge-dot">
+                                    <i class="fa fa-trophy" style="pointer-events:none;"/>
+                                </div>
+                                <div class="zc-badge-inner">
+                                    <span class="zc-badge-num o_editable">Odoo Official Silver Partner</span>
+                                    <span class="zc-badge-lbl o_editable">Since 2012</span>
+                                </div>
+                            </div>
+
+                            <!-- ① Single instance of client proof bar -->
+                            <div class="zc-client-bar">
+                                <div class="zc-client-bar-avatars">
+                                    <div class="zc-clav">
+                                        <i class="fa fa-user" style="pointer-events:none;"/>
+                                    </div>
+                                    <div class="zc-clav">
+                                        <i class="fa fa-user" style="pointer-events:none;"/>
+                                    </div>
+                                    <div class="zc-clav">
+                                        <i class="fa fa-user" style="pointer-events:none;"/>
+                                    </div>
+                                    <div class="zc-clav">
+                                        <i class="fa fa-user" style="pointer-events:none;"/>
+                                    </div>
+                                </div>
+                                <div class="zc-client-bar-txt">
+                                    <strong class="o_editable">500+ Happy Clients</strong>
+                                    <span class="o_editable">Odoo Official Silver Partner</span>
+                                </div>
+                                <div class="zc-client-bar-stars">★★★★★</div>
+                            </div>
+
+                            <!-- B) Mini card — gradient border frame -->
+                            <div class="zc-card-mini o_editable_media">
+                                <div class="zc-card-inner">
+                                    <img src="/web/image/website.s_media_list_default_image_1"
+                                         alt="ZenCore Team"
+                                         loading="lazy"/>
+                                </div>
+                                <div class="zc-mini-label">
+                                    <span class="o_editable">Our Expert Team</span>
+                                </div>
+                            </div>
+
+                            <!-- C) Small image 1 — white border print frame -->
+                            <div class="zc-card-sm1 o_editable_media">
+                                <div class="zc-card-inner">
+                                    <img src="/web/image/website.s_media_list_default_image_2"
+                                         alt="ZenCore Implementation"
+                                         loading="lazy"/>
+                                </div>
+                            </div>
+
+                            <!-- D) Small image 2 — blue gradient border frame -->
+                            <div class="zc-card-sm2 o_editable_media">
+                                <div class="zc-card-inner">
+                                    <img src="/web/image/website.s_media_list_default_image_3"
+                                         alt="ZenCore Support"
+                                         loading="lazy"/>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </template>
+</odoo>

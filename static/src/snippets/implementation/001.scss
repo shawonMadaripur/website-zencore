@@ -1,0 +1,270 @@
+/* =====================================================
+   HYPERSONIC IMPLEMENTATION — Premium Display v8
+   Upgraded Card System
+   ===================================================== */
+
+.s_hypersonic_implementation {
+    --hi-green:      #71BF44;
+    --hi-green-dk:   #5aa334;
+    --hi-blue:       #0D508B;
+    --hi-blue-dk:    #093d6b;
+    --hi-slate:      #0d1626;
+    --hi-body:       #3d5166;
+    --hi-muted:      #7a8fa8;
+    --hi-bg:         #eef3f9;
+    --hi-card:       #ffffff;
+    --hi-border:     rgba(13,80,139,0.08);
+
+    background:  var(--hi-bg);
+    padding:     80px 0 96px;
+    position:    relative;
+    overflow:    hidden;
+}
+
+/* Background Grid Texture */
+.s_hypersonic_implementation::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(13,80,139,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13,80,139,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, rgba(0,0,0,0.45) 0%, transparent 100%);
+}
+
+/* Brand Soft Blobs */
+.s_hypersonic_implementation::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 38% 48% at -3% 0%, rgba(113,191,68,0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 42% 50% at 103% 100%, rgba(13,80,139,0.08) 0%, transparent 65%);
+}
+
+/* Wrapper */
+.hi-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 64px);
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.hi-header {
+    text-align: center;
+    margin-bottom: 60px;
+    opacity: 0;
+    animation: hi-up 0.55s ease 0.05s forwards;
+}
+
+@keyframes hi-up {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hi-heading {
+    font-size: clamp(28px, 3.4vw, 46px);
+    font-weight: 800;
+    color: var(--hi-slate);
+    letter-spacing: -1.5px;
+    line-height: 1.08;
+    margin: 0 0 16px;
+}
+
+.hi-subhead {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--hi-body);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Grid */
+.hi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* ================= CARD UPGRADE ================= */
+
+.hi-step {
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.96) 0%,
+        rgba(248,251,255,0.96) 100%
+    );
+    backdrop-filter: blur(6px);
+    border-radius: 20px;
+    border: 1px solid rgba(13,80,139,0.08);
+    position: relative;
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 32px rgba(13,80,139,0.06),
+        0 2px 6px rgba(0,0,0,0.04);
+
+    transition:
+        transform 0.35s cubic-bezier(0.22,1,0.36,1),
+        box-shadow 0.35s cubic-bezier(0.22,1,0.36,1),
+        border-color 0.35s,
+        background 0.35s;
+
+    opacity: 0;
+    transform: translateY(24px);
+    animation: hi-fade-up 0.65s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+@keyframes hi-fade-up {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hi-step:hover {
+    transform: translateY(-10px) scale(1.01);
+    border-color: rgba(13,80,139,0.16);
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,1) 0%,
+        rgba(240,247,255,1) 100%
+    );
+    box-shadow:
+        0 28px 70px rgba(13,80,139,0.14),
+        0 8px 24px rgba(0,0,0,0.06);
+}
+
+/* Glass highlight */
+.hi-step::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+/* Accent Bar */
+.hi-step::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: 0;
+    width: 5px;
+    border-radius: 0 6px 6px 0;
+    transition: all 0.35s cubic-bezier(0.22,1,0.36,1);
+    background-size: 100% 200%;
+}
+
+.hi-step:nth-child(odd)::before {
+    background-image: linear-gradient(180deg, var(--hi-green), var(--hi-green-dk), var(--hi-green));
+}
+
+.hi-step:nth-child(even)::before {
+    background-image: linear-gradient(180deg, var(--hi-blue), var(--hi-blue-dk), var(--hi-blue));
+}
+
+.hi-step:hover::before {
+    top: 0;
+    bottom: 0;
+    border-radius: 0;
+    background-position: 0 100%;
+}
+
+/* Inner */
+.hi-step-inner {
+    padding: 28px 24px 24px 30px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Number */
+.hi-num {
+    position: relative;
+    font-family: Georgia, serif;
+    font-size: clamp(52px, 5.5vw, 76px);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -4px;
+    margin-bottom: 18px;
+    transition: transform 0.30s ease;
+
+    background-image: linear-gradient(135deg, var(--hi-blue), var(--hi-blue-dk));
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.hi-step:nth-child(odd) .hi-num {
+    background-image: linear-gradient(135deg, var(--hi-green), var(--hi-green-dk));
+}
+
+.hi-step:nth-child(even) .hi-num {
+    background-image: linear-gradient(135deg, var(--hi-blue), var(--hi-blue-dk));
+}
+
+.hi-step:hover .hi-num {
+    transform: scale(1.06) translateX(4px);
+}
+
+/* Number Glow */
+.hi-num::after {
+    content: '';
+    position: absolute;
+    inset: -12px -16px;
+    border-radius: 20px;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.35s ease;
+}
+
+.hi-step:nth-child(odd) .hi-num::after {
+    background: radial-gradient(circle, rgba(113,191,68,0.18), transparent 70%);
+}
+
+.hi-step:nth-child(even) .hi-num::after {
+    background: radial-gradient(circle, rgba(13,80,139,0.18), transparent 70%);
+}
+
+.hi-step:hover .hi-num::after {
+    opacity: 1;
+}
+
+/* Title */
+.hi-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--hi-slate);
+    margin: 0 0 12px;
+}
+
+/* Description */
+.hi-desc {
+    font-size: 13px;
+    line-height: 1.82;
+    color: var(--hi-muted);
+    margin: 0;
+    flex: 1;
+}
+
+.hi-step:hover .hi-desc {
+    color: var(--hi-body);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .hi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+    .hi-grid { grid-template-columns: 1fr; }
+    .hi-num { font-size: 56px; }
+}

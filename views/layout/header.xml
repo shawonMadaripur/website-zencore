@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="header"
+              inherit_id="website.template_header_default"
+              name="ZenCore – Premium Wide Floating Header"
+              active="True">
+
+        <xpath expr="//t[@t-call='website.navbar']" position="replace">
+
+            <!-- DESKTOP ONLY -->
+            <t t-call="website.navbar">
+                <t t-set="_navbar_classes"
+                       t-valuef="zc-navbar navbar-light d-none d-lg-block"/>
+
+                <div class="zc-header-wrapper">
+                    <div class="zc-floating-header">
+
+                        <!-- LOGO -->
+                        <t t-call="website.placeholder_header_brand">
+                            <t t-set="_link_class"
+                                   t-valuef="zc-logo navbar-brand"/>
+                        </t>
+
+                        <!-- DESKTOP NAV -->
+                        <div class="zc-desktop-nav d-none d-lg-flex">
+                            <t t-call="website.navbar_nav"
+                                   _nav_class.f="zc-nav">
+                                <t t-foreach="website.menu_id.child_id" t-as="submenu">
+                                    <t t-call="website.submenu"
+                                           item_class.f="nav-item"
+                                           link_class.f="nav-link"/>
+                                </t>
+                            </t>
+                        </div>
+
+                        <!-- CTA -->
+                        <div class="zc-header-actions d-none d-lg-flex">
+                            <a href="/contactus" class="zc-cta-btn">
+                                Get Started
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </t>
+
+        </xpath>
+
+    </template>
+
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="s_hypersonic_process" name="Hypersonic Process">
+<section class="s_hypersonic_process o_snippet o_cc o_cc2"
+         data-snippet="website_zencore.s_hypersonic_process"
+         data-name="Hypersonic Process">
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <span class="hc-process-pill">PROCESS</span>
+            <h2 class="hc-process-title">
+                How We Deliver Your Project
+            </h2>
+            <p class="hc-process-subtitle">
+                A transparent, structured approach from idea to go-live
+            </p>
+        </div>
+
+        <!-- Process Grid -->
+        <div class="row g-4 hc-process-grid">
+
+            <!-- STEP -->
+            <div class="col-lg-6">
+                <div class="hc-process-card">
+                    <div class="hc-process-badge">01</div>
+                    <h4 data-oe-editable="true">Free Consultation</h4>
+                    <p data-oe-editable="true">
+                        You explain your goals and discover Odoo through a live demonstration.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hc-process-card">
+                    <div class="hc-process-badge">02</div>
+                    <h4 data-oe-editable="true">Global Estimate</h4>
+                    <p data-oe-editable="true">
+                        You receive an initial estimate and quote to begin analysis.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hc-process-card">
+                    <div class="hc-process-badge">03</div>
+                    <h4 data-oe-editable="true">Analysis</h4>
+                    <p data-oe-editable="true">
+                        We analyze your requirements and validate feasibility in Odoo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hc-process-card">
+                    <div class="hc-process-badge">04</div>
+                    <h4 data-oe-editable="true">Estimate &amp; Timeline</h4>
+                    <p data-oe-editable="true">
+                        A detailed plan and delivery timeline is shared for approval.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hc-process-card">
+                    <div class="hc-process-badge">05</div>
+                    <h4 data-oe-editable="true">Implementation</h4>
+                    <p data-oe-editable="true">
+                        Weekly delivery, validation, testing, and refinements.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hc-process-card">
+                    <div class="hc-process-badge">06</div>
+                    <h4 data-oe-editable="true">Go Live</h4>
+                    <p data-oe-editable="true">
+                        User training, final validation, and successful launch.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+</template>
+
+</odoo>

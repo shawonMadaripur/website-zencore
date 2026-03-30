@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_title_split"
+              name="ZenCore Split Section Title">
+
+        <section class="s_zencore_section_title">
+            <div class="container">
+                <div class="zc-title-wrapper">
+
+                    <!-- Left Title Block -->
+                    <div class="zc-title-left">
+                        <span class="zc-line"></span>
+                        <h2 class="zc-title">
+                            OUR SERVICES
+                        </h2>
+                    </div>
+
+                    <!-- Right Description -->
+                    <div class="zc-title-right">
+                        <p>
+                            We deliver scalable ERP solutions crafted with precision,
+                            innovation and enterprise-grade performance.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </template>
+</odoo>

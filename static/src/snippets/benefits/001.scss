@@ -1,0 +1,463 @@
+/* ==================================================
+   Hypersonic Benefits – ZENCORE EDITION
+   Modern Glass Cards with Brand Colors
+   ZenCore Theme • Odoo 19 Safe
+================================================== */
+
+/* ZENCORE BRAND COLORS */
+:root {
+    --zc-blue: #0B4F8A;
+    --zc-green: #6DBE45;
+    --zc-bg-main: #F9FCFB;
+    --zc-bg-soft: #EEF6F3;
+    --zc-text-main: #0f172a;
+    --zc-text-muted: #55657a;
+}
+
+/* =============================
+   SECTION
+============================= */
+.s_hypersonic_benefits {
+    position: relative;
+    padding: 140px 0;
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        var(--zc-bg-main) 0%,
+        rgba(255, 255, 255, 0.4) 100%
+    );
+}
+
+/* Ambient background glow - Zencore colors */
+.s_hypersonic_benefits::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(
+        circle,
+        rgba(11, 79, 138, 0.08),
+        transparent 70%
+    );
+    z-index: 0;
+    animation: float 20s ease-in-out infinite;
+}
+
+.s_hypersonic_benefits::after {
+    content: "";
+    position: absolute;
+    bottom: -15%;
+    left: -5%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(
+        circle,
+        rgba(109, 190, 69, 0.06),
+        transparent 65%
+    );
+    z-index: 0;
+    animation: float 25s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -30px); }
+}
+
+/* =============================
+   HEADER
+============================= */
+.hc-benefits-header {
+    max-width: 760px;
+    margin: 0 auto 90px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hc-benefits-title {
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 800;
+    color: var(--zc-text-main);
+    margin-bottom: 18px;
+}
+
+.hc-benefits-title span {
+    background: linear-gradient(
+        120deg,
+        var(--zc-blue),
+        var(--zc-green)
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+.hc-benefits-subtitle {
+    font-size: 17px;
+    color: var(--zc-text-muted);
+    line-height: 1.6;
+}
+
+/* =============================
+   GRID
+============================= */
+.hc-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =============================
+   CARD
+============================= */
+.hc-benefit-card {
+    position: relative;
+    padding: 48px 36px 44px;
+    border-radius: 24px;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.98),
+        rgba(249, 252, 251, 0.95)
+    );
+
+    border: 1px solid rgba(11, 79, 138, 0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 8px 32px rgba(11, 79, 138, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.04);
+
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Stagger animation for cards */
+.hc-benefit-card:nth-child(1) { animation-delay: 0.1s; }
+.hc-benefit-card:nth-child(2) { animation-delay: 0.2s; }
+.hc-benefit-card:nth-child(3) { animation-delay: 0.3s; }
+.hc-benefit-card:nth-child(4) { animation-delay: 0.4s; }
+.hc-benefit-card:nth-child(5) { animation-delay: 0.5s; }
+.hc-benefit-card:nth-child(6) { animation-delay: 0.6s; }
+
+.hc-benefit-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: rgba(109, 190, 69, 0.3);
+    box-shadow:
+        0 20px 60px rgba(11, 79, 138, 0.18),
+        0 6px 20px rgba(109, 190, 69, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Gradient accent line on top */
+.hc-benefit-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--zc-blue),
+        var(--zc-green)
+    );
+    border-radius: 24px 24px 0 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.hc-benefit-card:hover::before {
+    opacity: 1;
+}
+
+/* =============================
+   ICON
+============================= */
+.hc-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.95),
+        var(--zc-bg-soft)
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid rgba(11, 79, 138, 0.2);
+
+    box-shadow:
+        0 10px 26px rgba(11, 79, 138, 0.15);
+
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Icon gradient background on hover */
+.hc-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        var(--zc-blue),
+        var(--zc-green)
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 50%;
+}
+
+.hc-benefit-card:hover .hc-icon::before {
+    opacity: 0.1;
+}
+
+.hc-icon i {
+    font-size: 32px;
+    color: var(--zc-blue);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.hc-benefit-card:hover .hc-icon {
+    transform: scale(1.15) rotate(8deg);
+    border-color: var(--zc-green);
+    box-shadow:
+        0 15px 40px rgba(109, 190, 69, 0.3);
+}
+
+.hc-benefit-card:hover .hc-icon i {
+    color: var(--zc-green);
+    transform: scale(1.1);
+}
+
+/* =============================
+   TEXT
+============================= */
+.hc-benefit-card h4 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--zc-text-main);
+    margin-bottom: 14px;
+    transition: all 0.3s ease;
+}
+
+.hc-benefit-card:hover h4 {
+    background: linear-gradient(
+        120deg,
+        var(--zc-blue),
+        var(--zc-green)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hc-benefit-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--zc-text-muted);
+    margin-bottom: 28px;
+}
+
+/* =============================
+   BUTTON - ZENCORE STYLE
+============================= */
+.hc-benefit-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--zc-blue);
+    background: rgba(11, 79, 138, 0.08);
+    border: 1px solid rgba(11, 79, 138, 0.2);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+}
+
+/* Shine effect */
+.hc-benefit-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.hc-benefit-btn:hover::before {
+    left: 100%;
+}
+
+.hc-benefit-btn i {
+    font-size: 12px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hc-benefit-btn:hover {
+    color: #fff;
+    background: linear-gradient(
+        135deg,
+        var(--zc-blue),
+        var(--zc-green)
+    );
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 28px rgba(11, 79, 138, 0.35),
+        0 0 0 1px rgba(109, 190, 69, 0.2);
+}
+
+.hc-benefit-btn:hover i {
+    transform: translateX(4px);
+}
+
+.hc-benefit-btn:active {
+    transform: translateY(0);
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+@media (max-width: 991px) {
+    .s_hypersonic_benefits {
+        padding: 100px 0;
+    }
+
+    .hc-benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+    }
+
+    .hc-benefits-header {
+        margin-bottom: 60px;
+    }
+}
+
+@media (max-width: 575px) {
+    .s_hypersonic_benefits {
+        padding: 80px 0;
+    }
+
+    .hc-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hc-benefit-card {
+        padding: 40px 28px 36px;
+    }
+
+    .hc-benefits-title {
+        font-size: 32px;
+    }
+}
+
+/* =============================
+   EDITOR FRIENDLY
+============================= */
+.o_editable .hc-benefit-card {
+    cursor: grab;
+    animation: none;
+}
+
+.o_editable .hc-benefit-card:active {
+    cursor: grabbing;
+}
+
+.o_editable .hc-benefit-card:hover {
+    outline: 2px dashed rgba(11, 79, 138, 0.35);
+    outline-offset: 6px;
+}
+
+/* Header editing */
+.o_editable .hc-benefits-title,
+.o_editable .hc-benefits-subtitle {
+    cursor: text;
+}
+
+.o_editable .hc-benefits-title:focus,
+.o_editable .hc-benefits-subtitle:focus {
+    outline: 2px solid var(--zc-blue);
+    outline-offset: 4px;
+    background: rgba(11, 79, 138, 0.05);
+}
+
+/* Card content editing */
+.o_editable .hc-benefit-card h4:focus,
+.o_editable .hc-benefit-card p:focus {
+    outline: 1px solid var(--zc-green);
+    outline-offset: 2px;
+}
+
+/* =============================
+   ACCESSIBILITY
+============================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus styles for keyboard navigation */
+.hc-benefit-btn:focus-visible {
+    outline: 3px solid var(--zc-blue);
+    outline-offset: 4px;
+}
+
+.hc-benefit-card:focus-within {
+    outline: 2px solid var(--zc-blue);
+    outline-offset: 4px;
+}

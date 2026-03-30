@@ -1,0 +1,163 @@
+/* ===================================================
+   ZENCORE DYNAMIC CAROUSEL – Modern Aesthetic v2
+=================================================== */
+
+.s_hypersonic_dynamic_carousel {
+    padding: 120px 0;
+    background: #f8fafc;
+    position: relative;
+}
+
+/* ===================================================
+   OUTER FRAME – Premium Green Border
+=================================================== */
+
+.hc-dc-frame {
+    border: 2px solid #71BF44; /* premium green */
+    border-radius: 22px;
+    padding: 60px 50px;
+    background: #ffffff;
+
+    /* removed outset shadows completely */
+    box-shadow: none;
+
+    overflow: hidden;
+    position: relative;
+}
+
+/* subtle inner line for premium look */
+.hc-dc-frame::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(113,191,68,0.25);
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+/* ===================================================
+   VIEWPORT
+=================================================== */
+
+.hc-dc-viewport {
+    overflow: hidden;
+    width: 100%;
+}
+
+/* ===================================================
+   TRACK
+=================================================== */
+
+.hc-dc-track {
+    display: flex;
+    gap: 40px;
+    transition: transform 0.7s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+
+/* ===================================================
+   COLUMN
+=================================================== */
+
+.hc-dc-col {
+    flex: 0 0 auto;
+}
+
+/* ===================================================
+   CARD – Clean Modern Style
+=================================================== */
+
+.hc-dc-card {
+    width: 300px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.05);
+
+    /* no outset shadow */
+    box-shadow: none;
+
+    transition: all .35s ease;
+}
+
+/* subtle hover */
+.hc-dc-card:hover {
+    transform: translateY(-6px);
+    border-color: #71BF44;
+}
+
+/* ===================================================
+   IMAGE
+=================================================== */
+
+.hc-dc-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s ease;
+}
+
+.hc-dc-card:hover img {
+    transform: scale(1.04);
+}
+
+/* ===================================================
+   TITLE BAR (Requested Design)
+=================================================== */
+
+.hc-dc-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 14px 20px;
+
+    background: #ffffff;
+    border-top: 3px solid #71BF44;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    color: #111827;
+
+    text-align: center;
+
+    transition: all .3s ease;
+}
+
+/* subtle animation */
+.hc-dc-card:hover .hc-dc-title {
+    background: #f9fff5;
+}
+
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+
+@media (max-width: 1200px) {
+    .hc-dc-card {
+        width: 260px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .s_hypersonic_dynamic_carousel {
+        padding: 80px 0;
+    }
+
+    .hc-dc-frame {
+        padding: 40px 25px;
+    }
+
+    .hc-dc-card {
+        width: 220px;
+    }
+
+    .hc-dc-card img {
+        height: 300px;
+    }
+}

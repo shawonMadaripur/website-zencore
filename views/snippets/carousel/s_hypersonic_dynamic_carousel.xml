@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="s_hypersonic_dynamic_carousel"
+          name="Hypersonic Dynamic Carousel">
+
+    <section class="s_hypersonic_dynamic_carousel o_snippet"
+             data-name="Hypersonic Dynamic Carousel">
+
+        <div class="container">
+            <div class="hc-dc-wrapper">
+
+                <!-- OUTER PREMIUM BORDER -->
+                <div class="hc-dc-frame">
+
+                    <!-- VIEWPORT -->
+                    <div class="hc-dc-viewport">
+
+                        <!-- TRACK -->
+                        <div class="hc-dc-track row flex-nowrap">
+
+                            <!-- CARD (COPY/DELETE SAFE) -->
+                            <div class="col-auto hc-dc-col">
+                                <div class="hc-dc-card">
+                                    <img src="/web/image/website.s_company_logo_1"
+                                         data-oe-type="image"
+                                         data-oe-editable="true"
+                                         alt="Image"/>
+                                    <div class="hc-dc-title">Premium Excellence</div>
+                                </div>
+                            </div>
+
+                            <div class="col-auto hc-dc-col">
+                                <div class="hc-dc-card">
+                                    <img src="/web/image/website.s_company_logo_2"
+                                         data-oe-type="image"
+                                         data-oe-editable="true"
+                                         alt="Image"/>
+                                    <div class="hc-dc-title">Elite Experience</div>
+                                </div>
+                            </div>
+
+                            <div class="col-auto hc-dc-col">
+                                <div class="hc-dc-card">
+                                    <img src="/web/image/website.s_company_logo_3"
+                                         data-oe-type="image"
+                                         data-oe-editable="true"
+                                         alt="Image"/>
+                                    <div class="hc-dc-title">Luxury Creation</div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</template>
+
+</odoo>

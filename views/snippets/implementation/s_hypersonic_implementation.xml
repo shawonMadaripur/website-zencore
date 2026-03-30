@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_hypersonic_implementation"
+              name="Hypersonic Implementation Cards">
+
+        <section class="s_hypersonic_implementation o_cc"
+                 data-snippet="s_hypersonic_implementation"
+                 data-name="Implementation Cards">
+
+            <div class="hi-wrap">
+
+                <!-- Cards Grid Only -->
+                <div class="hi-grid">
+
+                    <div class="hi-step">
+                        <div class="hi-step-inner">
+                            <span class="hi-num">01</span>
+                            <div class="o_editable">
+                                <h5 class="hi-title">Discovery &amp; Analysis</h5>
+                                <p class="hi-desc">
+                                    Understanding workflows, challenges and strategic objectives.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hi-step">
+                        <div class="hi-step-inner">
+                            <span class="hi-num">02</span>
+                            <div class="o_editable">
+                                <h5 class="hi-title">Strategic Planning</h5>
+                                <p class="hi-desc">
+                                    Designing scalable architecture aligned with growth goals.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hi-step">
+                        <div class="hi-step-inner">
+                            <span class="hi-num">03</span>
+                            <div class="o_editable">
+                                <h5 class="hi-title">Solution Design</h5>
+                                <p class="hi-desc">
+                                    Creating comprehensive blueprints and system frameworks.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hi-step">
+                        <div class="hi-step-inner">
+                            <span class="hi-num">04</span>
+                            <div class="o_editable">
+                                <h5 class="hi-title">Development Phase</h5>
+                                <p class="hi-desc">
+                                    Building automation solutions with agile methodology.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hi-step">
+                        <div class="hi-step-inner">
+                            <span class="hi-num">05</span>
+                            <div class="o_editable">
+                                <h5 class="hi-title">Testing &amp; QA</h5>
+                                <p class="hi-desc">
+                                    Ensuring performance, security and reliability.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hi-step">
+                        <div class="hi-step-inner">
+                            <span class="hi-num">06</span>
+                            <div class="o_editable">
+                                <h5 class="hi-title">Deployment &amp; Support</h5>
+                                <p class="hi-desc">
+                                    Seamless launch with long-term technical support.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+    </template>
+</odoo>

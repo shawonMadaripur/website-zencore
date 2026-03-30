@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="zencore_snippets"
+              inherit_id="website.snippets"
+              name="ZenCore Snippets">
+
+        <!-- ZenCore Group -->
+        <xpath expr="//snippets[@id='snippet_groups']/*[1]" position="before">
+            <t snippet-group="zencore"
+               t-snippet="website.s_snippet_group"
+               string="ZenCore"/>
+        </xpath>
+
+        <!-- Hypersonic Hero -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_hero"
+               string="Hypersonic Hero"
+               group="zencore">
+                <keywords>hero hypersonic ai automation</keywords>
+            </t>
+        </xpath>
+
+                <!-- Hypersonic Hero v2 (Luxury/Image Edition) -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_hero_v2"
+               string="Hypersonic Hero v2"
+               group="zencore">
+                <keywords>hero luxury image pet grooming premium showcase</keywords>
+            </t>
+        </xpath>
+
+        <!-- Hypersonic Benefits -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_benefits"
+               string="Hypersonic Benefits"
+               group="zencore">
+                <keywords>benefits ai automation features</keywords>
+            </t>
+        </xpath>
+
+        <!-- Hypersonic Partners -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_partners"
+            string="Hypersonic Partners"
+            group="zencore">
+                <keywords>partners logos carousel brands</keywords>
+            </t>
+        </xpath>
+
+
+        <!-- Hypersonic Process -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_process"
+            string="Hypersonic Process"
+            group="zencore">
+                <keywords>process flow steps timeline delivery</keywords>
+            </t>
+        </xpath>
+
+        <!-- Hypersonic Live Contact -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_cta"
+               string="Hypersonic Live Contact"
+               group="zencore">
+                <keywords>cta contact talk read more action</keywords>
+            </t>
+        </xpath>
+
+
+
+        <!-- Hypersonic Value Carousel -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+        <t t-snippet="website_zencore.s_hypersonic_value_carousel"
+            string="Hypersonic Value Carousel"
+            group="zencore">
+            <keywords>carousel values promise cards slider</keywords>
+        </t>
+        </xpath>
+
+        <!-- Hypersonic Value Carousel -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+        <t t-snippet="website_zencore.s_hypersonic_stats"
+            string="Hypersonic Value Carousel"
+            group="zencore">
+            <keywords>value carousel hypersonic glass erp</keywords>
+        </t>
+        </xpath>
+        <!-- Hypersonic Services -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_services"
+            string="Hypersonic Services"
+            group="zencore">
+                <keywords>services carousel premium cards slider</keywords>
+            </t>
+        </xpath>
+
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_implementation"
+            string="Hypersonic Implementation Framework"
+            group="zencore">
+                <keywords>implementation framework steps roadmap workflow</keywords>
+            </t>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_approach"
+            string="Hypersonic Approach"
+            group="zencore">
+                <keywords>approach consulting split image text modern</keywords>
+            </t>
+        </xpath>
+
+        <!-- ZenCore Split Title -->
+        <!-- ZenCore Split Title -->
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_title_split"
+            string="ZenCore Split Title"
+            group="zencore">
+                <keywords>title section split heading modern premium</keywords>
+            </t>
+        </xpath>
+
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="website_zencore.s_hypersonic_dynamic_carousel"
+            string="ZenCore Dynamic Carousel"
+            group="zencore">
+                <keywords>carousel dynamic premium slider image</keywords>
+            </t>
+        </xpath>
+
+        <!-- ★ NEW: Hypersonic Integrations ★ -->
+
+
+
+      
+    </template>
+    
+</odoo>
